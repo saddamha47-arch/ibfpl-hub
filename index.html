@@ -126,12 +126,13 @@ main{max-width:1040px;width:100%}
 .hm-tier{border-left:5px solid #1663c7;padding-left:12px;margin:12px 0}.hm-tier.t2{border-color:#6a46b8}.hm-tier.t3{border-color:#667085}.hm-tier ol,.hm-tier ul,.hm-never ul{padding-left:20px;margin:4px 0}
 .hm-never{border:2px solid #b3261e;border-radius:12px;padding:10px 12px;margin:12px 0}.hm-never>b{color:#d3362d}
 #hmnav{display:none}
-@media(max-width:999px){#hmnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:#0f2a4a;padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:999px){#hmnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:#0f2a4a;padding-bottom:env(safe-area-inset-bottom)}
 #hmnav button{background:none;border:0;color:#b8c7dc;font:inherit;font-size:11px;padding:8px 2px;cursor:pointer}#hmnav button i{display:block;font-style:normal;font-size:18px}#hmnav button.on{color:#fff;font-weight:700}
 main{padding-bottom:80px!important}}
+.hm-it{border:1px solid #8884;border-left:5px solid #94a3b8;border-radius:10px;padding:8px 10px;margin:8px 0}.hm-row .b{align-self:center}.hm-it.p1{border-left-color:#dc2626}.hm-it.p0{border:2px solid #dc2626;border-left-width:8px;background:#dc262618}.hm-it.p2{border-left-color:#ea580c}.hm-it.p3{border-left-color:#16a34a}.hm-it summary{cursor:pointer;line-height:1.6;overflow-wrap:anywhere}.hm-now{margin-top:4px;font-weight:700;color:#dc2626}
 </style></head><body>
-<header><button class="hb mnu" aria-label="Menu" onclick="document.body.classList.toggle('nvo')">☰</button><span class="logo" id="lg" style="background:none;padding:0"><svg viewBox="0 0 100 100" style="height:50px;width:50px;display:block" aria-label="111"><rect width="100" height="100" rx="20" fill="#c8a80c"/><text x="50" y="68" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-weight="900" font-size="52" fill="#06280f">111</text></svg></span><div style="flex:1;min-width:150px;line-height:1.15"><div class="brandt" style="font-size:24px">111</div><small style="opacity:.85;font-size:11px">Engineering Intelligence Platform<br>Smart • Reliable • Integrated · v27.11.26-16</small></div><span><button class="hb" onclick="tab='gs';draw()">🔍</button><button class="hb" id="ib" style="display:none" onclick="inst()">📲</button><button class="hb" onclick="document.body.classList.toggle('dk')">🌓</button><button class="hb" onclick="bn=!bn;draw()">বাং/EN</button></span><span id="hu"></span></header>
-<nav id="nv"></nav><div id="hmnav"><button data-t="home" onclick="uiGo('home')"><i>⌂</i>Home</button><button onclick="hmSolve()"><i>✎</i>সমস্যা</button><button data-t="stn" onclick="uiGo('stn')"><i>▦</i>Stations</button><button data-t="docs" onclick="uiGo('docs')"><i>▤</i>Documents</button><button onclick="event.stopPropagation();document.body.classList.toggle('nvo')"><i>⋯</i>More</button></div><div id="nvb" onclick="document.body.classList.remove('nvo')"></div><main id="mn"></main><div id="md" onclick="if(event.target.id=='md')cl()"><div id="bx"></div></div>
+<header><button class="hb mnu" aria-label="Menu" onclick="document.body.classList.toggle('nvo')">☰</button><span class="logo" id="lg" style="background:none;padding:0"><svg viewBox="0 0 100 100" style="height:50px;width:50px;display:block" aria-label="111"><rect width="100" height="100" rx="20" fill="#c8a80c"/><text x="50" y="68" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-weight="900" font-size="52" fill="#06280f">111</text></svg></span><div style="flex:1;min-width:150px;line-height:1.15"><div class="brandt" style="font-size:24px">111</div><small style="opacity:.85;font-size:11px">Engineering Intelligence Platform<br>Smart • Reliable • Integrated · v27.11.27-17</small></div><span><button class="hb" onclick="tab='gs';draw()">🔍</button><button class="hb" id="ib" style="display:none" onclick="inst()">📲</button><button class="hb" onclick="document.body.classList.toggle('dk')">🌓</button><button class="hb" onclick="bn=!bn;draw()">বাং/EN</button></span><span id="hu"></span></header>
+<nav id="nv"></nav><div id="hmnav"><button data-t="home" onclick="uiGo('home')"><i>⌂</i>Home</button><button data-t="reg" onclick="uiGo('reg')"><i>✎</i>খোলা সমস্যা</button><button data-t="stn" onclick="uiGo('stn')"><i>▦</i>Stations</button><button data-t="docs" onclick="uiGo('docs')"><i>▤</i>Documents</button><button onclick="location.href='./ai.html'"><i>✦</i>AI</button><button onclick="event.stopPropagation();document.body.classList.toggle('nvo')"><i>⋯</i>More</button></div><div id="nvb" onclick="document.body.classList.remove('nvo')"></div><main id="mn"></main><div id="md" onclick="if(event.target.id=='md')cl()"><div id="bx"></div></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -158,7 +159,7 @@ const save=()=>draw(),LG=t=>{if(me)F.set("log",uid(),{t:day(),u:me.name,x:t,ts:D
 const can=r=>me&&(r==="req"||r==="staff"||r==="rec"?true:(r==="mgr"||r==="apr")?(me.role==="admin"||me.ap===true):me.role==="admin"),cw=c=>true;
 const bal=i=>+i.qty+S.tx.filter(t=>t.i===i.id).reduce((a,t)=>a+(t.k==="in"?+t.n:-t.n),0);
 const unit=i=>i.unit||"pcs",nm=id=>(S.items.find(x=>x.id===id)||{name:"(deleted)"}).name,st=i=>bal(i)<=0?0:bal(i)<=+i.min?1:2;
-const TS=[["home","🏠 সমস্যা সমাধান"],["dash","Dashboard"],["dcl","📋 Daily Checklist"],["parcel","Parcels"],["notice","📢 Notices"],["ibfpl","🏭 Pipeline Guide"],["map","🗺 Map & Distance"],["flow","🎬 3D Flow"],["stn","🏗 Stations"],["conn","🔌 Connections"],["dgm","⛽ DG & Fuel"],["bill","💡 Bills"],["exec","🎯 Executive Brief"],["val","💰 Equipment Value"],["oil","🛢 Oil Price"],["sop","📘 SOP Guide"],["pid","📐 P&ID Guide"],["emg","🚨 Emergency"],["calc","🛢 Oil Calculator"],["acad","🎓 Academy"],["learn","📝 Pro Course"],["mst","🎓 Mastery Track"],["plan","🗓 6-Month Plan"],["case","🌍 Case Studies"],["proj","🛢 IBFPL · SPM · CDPL"],["lib","📖 Library"],["eq","Instrument & Electrical"],["ast","Assets"],["ie","🧰 I&E Tools"],["kpi","📊 KPI"],["an","Analytics"],["inv","Items & Stock"],["wo","Work Orders"],["pm","Schedule"],["rd","Rounds"],["fs","Fire & Safety"],["ptw","Permits"],["inc","Problem Log"],["help","🔎 Find Solution"],["lv","Leave"],["dir","👥 Directory"],["amc","AMC & Vendors"],["trn","🎫 Training Records"],["ho","Handover"],["hs","History"],["docs","Documents"],["forms","📄 Forms"],["rp","Report"],["rq","Requisitions"],["ap","✅ Approvals"],["us","Users"],["diag","🔧 Diagnostics"]];
+const TS=[["home","🏠 সমস্যা সমাধান"],["reg","📌 খোলা সমস্যা"],["dash","Dashboard"],["dcl","📋 Daily Checklist"],["parcel","Parcels"],["notice","📢 Notices"],["ibfpl","🏭 Pipeline Guide"],["map","🗺 Map & Distance"],["flow","🎬 3D Flow"],["stn","🏗 Stations"],["conn","🔌 Connections"],["dgm","⛽ DG & Fuel"],["bill","💡 Bills"],["exec","🎯 Executive Brief"],["val","💰 Equipment Value"],["oil","🛢 Oil Price"],["sop","📘 SOP Guide"],["pid","📐 P&ID Guide"],["emg","🚨 Emergency"],["calc","🛢 Oil Calculator"],["acad","🎓 Academy"],["learn","📝 Pro Course"],["mst","🎓 Mastery Track"],["plan","🗓 6-Month Plan"],["case","🌍 Case Studies"],["proj","🛢 IBFPL · SPM · CDPL"],["lib","📖 Library"],["eq","Instrument & Electrical"],["ast","Assets"],["ie","🧰 I&E Tools"],["kpi","📊 KPI"],["an","Analytics"],["inv","Items & Stock"],["wo","Work Orders"],["pm","Schedule"],["rd","Rounds"],["fs","Fire & Safety"],["ptw","Permits"],["inc","Problem Log"],["help","🔎 Find Solution"],["lv","Leave"],["dir","👥 Directory"],["amc","AMC & Vendors"],["trn","🎫 Training Records"],["ho","Handover"],["hs","History"],["docs","Documents"],["forms","📄 Forms"],["rp","Report"],["rq","Requisitions"],["ap","✅ Approvals"],["us","Users"],["diag","🔧 Diagnostics"]];
 function cl(){$("#md").classList.remove("on")}function M(h){$("#bx").innerHTML=h;$("#md").classList.add("on");enh()}
 const opt=(a,s)=>a.map(x=>{const v=x.id||x,n=x.name||x;return`<option value="${E(v)}" ${v===s?"selected":""}>${E(n)}</option>`}).join(""),V=id=>$("#"+id).value;
 function draw(){draw0();enh()}
@@ -167,7 +168,7 @@ $("#hu").innerHTML=me?`<span class="tg ${RC[me.role][0]}">${E(me.name)} · ${RC[
 $("#nv").innerHTML=tabOrder().filter(t=>(t[0]!=="us"||can("admin"))&&(t[0]!=="vlt"||can("admin"))&&(!["dcl","ie","sop","pid","emg","kpi","dir","ap","help","notice","forms","inc",...GK,"lv","an","rp"].includes(t[0])||me)).map(t=>`<button class="${t[0]===tab?"on":""}${hd(t[0])?"":" ne"}" onclick="tab='${t[0]}';draw()">${bn&&TB[t[0]]?TB[t[0]]:t[1]}${t[0]==="pm"&&ovd()?" 🔴"+ovd():""}${t[0]==="ap"&&pcn()?" 🔴"+pcn():""}</button>`).join("");
 const m=$("#mn");
 if(tab==="home"){const o=m.firstElementChild;if(!o||!o.dataset||o.dataset.k!==hmKey())m.innerHTML=homev();if(me&&hmOk(me))secAuto();hmOpen()}
-if(tab==="dash")m.innerHTML=dash();if(tab==="inv")m.innerHTML=inv();if(tab==="eq")m.innerHTML=eqv();if(tab==="inc")m.innerHTML=incv();if(GK.includes(tab))m.innerHTML=gl(tab);if(tab==="an")m.innerHTML=anv();if(tab==="lv")m.innerHTML=lvv();if(tab==="help")m.innerHTML=hlp();if(tab==="notice")m.innerHTML=ntv();if(tab==="forms")m.innerHTML=frv();if(tab==="dir")m.innerHTML=dirv();if(tab==="ap")m.innerHTML=apv();if(tab==="ie")m.innerHTML=iev();if(tab==="lib")m.innerHTML=libv();if(tab==="kpi")m.innerHTML=kpv();if(tab==="pg")m.innerHTML=pgv();if(tab==="calc")m.innerHTML=calcv();if(tab==="ibfpl")m.innerHTML=ibv();if(tab==="acad")m.innerHTML=acv();if(tab==="learn")m.innerHTML=learnv();if(tab==="mst")m.innerHTML=mstv();if(tab==="rp")m.innerHTML=rpv();if(tab==="ast")m.innerHTML=ast();if(tab==="rq")m.innerHTML=rq();if(tab==="hs")m.innerHTML=hs();if(tab==="us")m.innerHTML=us();if(tab==="map")m.innerHTML=SEC_ST==="ok"?mapv():secv();if(tab==="flow")m.innerHTML=flowv();if(tab==="stn"){m.innerHTML=SEC_ST==="ok"?secBar()+stnv():secv();setTimeout(secImgs,0)}if(tab==="conn")m.innerHTML=connv();if(tab==="dgm")m.innerHTML=dgv();if(tab==="exec")m.innerHTML=SEC_ST==="ok"?execv():secv();if(tab==="val")m.innerHTML=valv();if(tab==="dcl")m.innerHTML=dclv();if(tab==="diag")m.innerHTML=diagv();if(tab==="plan")m.innerHTML=planv();if(tab==="case")m.innerHTML=casev();if(tab==="proj")m.innerHTML=projv();if(tab==="bill")m.innerHTML=SEC_ST==="ok"?billv():secv();if(tab==="oil")m.innerHTML=oilv();if(tab==="sop")m.innerHTML=SEC_ST==="ok"?sopv():secv();if(tab==="pid")m.innerHTML=SEC_ST==="ok"?pidv():secv();if(tab==="vlt")m.innerHTML=vltv();if(tab==="emg")m.innerHTML=SEC_ST==="ok"?emgTop()+gl("emg"):secv();
+if(tab==="reg")m.innerHTML=regv();if(tab==="dash")m.innerHTML=dash();if(tab==="inv")m.innerHTML=inv();if(tab==="eq")m.innerHTML=eqv();if(tab==="inc")m.innerHTML=incv();if(GK.includes(tab))m.innerHTML=gl(tab);if(tab==="an")m.innerHTML=anv();if(tab==="lv")m.innerHTML=lvv();if(tab==="help")m.innerHTML=hlp();if(tab==="notice")m.innerHTML=ntv();if(tab==="forms")m.innerHTML=frv();if(tab==="dir")m.innerHTML=dirv();if(tab==="ap")m.innerHTML=apv();if(tab==="ie")m.innerHTML=iev();if(tab==="lib")m.innerHTML=libv();if(tab==="kpi")m.innerHTML=kpv();if(tab==="pg")m.innerHTML=pgv();if(tab==="calc")m.innerHTML=calcv();if(tab==="ibfpl")m.innerHTML=ibv();if(tab==="acad")m.innerHTML=acv();if(tab==="learn")m.innerHTML=learnv();if(tab==="mst")m.innerHTML=mstv();if(tab==="rp")m.innerHTML=rpv();if(tab==="ast")m.innerHTML=ast();if(tab==="rq")m.innerHTML=rq();if(tab==="hs")m.innerHTML=hs();if(tab==="us")m.innerHTML=us();if(tab==="map")m.innerHTML=SEC_ST==="ok"?mapv():secv();if(tab==="flow")m.innerHTML=flowv();if(tab==="stn"){m.innerHTML=SEC_ST==="ok"?secBar()+stnv():secv();setTimeout(secImgs,0)}if(tab==="conn")m.innerHTML=connv();if(tab==="dgm")m.innerHTML=dgv();if(tab==="exec")m.innerHTML=SEC_ST==="ok"?execv():secv();if(tab==="val")m.innerHTML=valv();if(tab==="dcl")m.innerHTML=dclv();if(tab==="diag")m.innerHTML=diagv();if(tab==="plan")m.innerHTML=planv();if(tab==="case")m.innerHTML=casev();if(tab==="proj")m.innerHTML=projv();if(tab==="bill")m.innerHTML=SEC_ST==="ok"?billv():secv();if(tab==="oil")m.innerHTML=oilv();if(tab==="sop")m.innerHTML=SEC_ST==="ok"?sopv():secv();if(tab==="pid")m.innerHTML=SEC_ST==="ok"?pidv():secv();if(tab==="vlt")m.innerHTML=vltv();if(tab==="emg")m.innerHTML=SEC_ST==="ok"?emgTop()+gl("emg"):secv();
 }
 function dash(){const low=S.items.filter(i=>i.type!=="Fixed Asset"&&st(i)<2),tot=CAT.map(c=>S.items.filter(i=>i.cat===c).reduce((a,i)=>a+Math.max(0,bal(i)),0)),T=tot.reduce((a,b)=>a+b,0)||1;
 let o=0;const r=62,C=2*Math.PI*r,arc=tot.map((v,k)=>{const l=v/T*C,e=`<circle cx="90" cy="90" r="${r}" fill="none" stroke="${COL[k]}" stroke-width="26" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-o}" transform="rotate(-90 90 90)"/>`;o+=l;return e}).join("");
@@ -280,8 +281,8 @@ async function impRun(inp){
  const f=inp.files&&inp.files[0];inp.value="";if(!f||!can("admin"))return;
  let todo=[],skip=0;
  try{const j=JSON.parse(await f.text());if(j.format!=="111-import-1")throw new Error("এটি 111 import ফাইল নয়");
-  for(const [c,L] of Object.entries(j.records)){if(!["docs","idx","cal"].includes(c))throw new Error("অনুমোদিত নয়: "+c);
-   for(const r of L){if(!/^imp\d+-[A-Za-z0-9-]+$/.test(r.id||""))throw new Error("ভুল id");if(await F.get(c,r.id))skip++;else todo.push([c,r])}}
+  for(const [c,L] of Object.entries(j.records)){if(!["docs","idx","cal","incidents"].includes(c))throw new Error("অনুমোদিত নয়: "+c);
+   for(const r of L){if(!/^imp\d+-[A-Za-z0-9-]+$/.test(r.id||""))throw new Error("ভুল id");if(c==="incidents"&&(!Object.entries(r).every(([k,v])=>["id","date","loc","cat","eq","prob","cause","act","prev","st","by","ph"].includes(k)&&typeof v==="string")||r.ph||!["Open","Resolved"].includes(r.st)))throw new Error("ভুল সমস্যার record");if(await F.get(c,r.id))skip++;else todo.push([c,r])}}
  }catch(e){say("Import হয়নি: "+e.message);return}
  if(!todo.length){say("নতুন কিছু নেই। আগে থেকে আছে: "+skip);return}
  if(!confirm(todo.length+"টি নতুন record যোগ হবে, "+skip+"টি আগে থেকে আছে (অপরিবর্তিত থাকবে)। চালিয়ে যাবেন?"))return;
@@ -668,7 +669,7 @@ const UDM=["Introduction to Instrumentation","4-20mA Signals in PLC","Installati
 function qza(i,j){const d=JSON.parse(localStorage.qz||"{}");d[i]=QZ[i][2]===j?j+1:-(j+1);localStorage.qz=JSON.stringify(d);draw()}
 
 
-const hd=k=>{const g=S.g;return({dcl:1,exec:1,val:1,diag:1,mst:1,plan:1,case:1,bill:1,oil:1,conn:1,dgm:1,stn:1,flow:1,map:1,sop:1,pid:1,emg:1,vlt:1,home:1,dash:1,help:1,lib:1,calc:1,acd:1,ibg:1,acad:1,ibfpl:1,learn:1,calc:1,ie:1,kpi:1,forms:1,rp:1,pg:1,parcel:g.parcel.length,notice:g.notice.length,eq:S.eq.length,inv:S.items.length,ast:S.items.some(i=>i.type==="Fixed Asset"),inc:S.inc.length,lv:S.emp.length||S.lv.length,dir:S.emp.length,docs:g.docs.length,wo:g.wo.length,pm:g.pm.length,rd:g.rd.length,fs:g.fs.length,ptw:g.ptw.length,amc:g.amc.length,trn:g.trn.length,ho:g.ho.length,an:S.inc.length+g.wo.length,rq:S.reqs.length,ap:S.ch.length,hs:S.log.length,us:S.users.length})[k]},NVS=a=>[...a].sort((x,y)=>(x[0]==="dash"?-1:y[0]==="dash"?1:0)||((hd(x[0])?0:1)-(hd(y[0])?0:1)));
+const hd=k=>{const g=S.g;return({dcl:1,exec:1,val:1,diag:1,mst:1,plan:1,case:1,bill:1,oil:1,conn:1,dgm:1,stn:1,flow:1,map:1,sop:1,pid:1,emg:1,vlt:1,home:1,reg:1,dash:1,help:1,lib:1,calc:1,acd:1,ibg:1,acad:1,ibfpl:1,learn:1,calc:1,ie:1,kpi:1,forms:1,rp:1,pg:1,parcel:g.parcel.length,notice:g.notice.length,eq:S.eq.length,inv:S.items.length,ast:S.items.some(i=>i.type==="Fixed Asset"),inc:S.inc.length,lv:S.emp.length||S.lv.length,dir:S.emp.length,docs:g.docs.length,wo:g.wo.length,pm:g.pm.length,rd:g.rd.length,fs:g.fs.length,ptw:g.ptw.length,amc:g.amc.length,trn:g.trn.length,ho:g.ho.length,an:S.inc.length+g.wo.length,rq:S.reqs.length,ap:S.ch.length,hs:S.log.length,us:S.users.length})[k]},NVS=a=>[...a].sort((x,y)=>(x[0]==="dash"?-1:y[0]==="dash"?1:0)||((hd(x[0])?0:1)-(hd(y[0])?0:1)));
 /* ---------- Calculators ---------- */
 
 const n3=(v,k=3)=>isFinite(v)?(+v).toLocaleString("en-US",{maximumFractionDigits:k}):"—";
@@ -3878,7 +3879,7 @@ function mstv(){
   <li>হাতে-কলমে কাজটি করে ফল Maintenance History বা Documents-এ তুলে রাখুন।</li>
   <li>একটি স্তর শেষ হলে পরের স্তরে যান — ক্রম মেনে চললে ভিত্তি মজবুত হয়।</li></ol></div>`}
 /* ===== 111 Engineering Intelligence Platform — shell, sidebar, dashboard, cloud sync ===== */
-const UI_G=[["সমস্যা সমাধান","🏠",["home"]],["Dashboard","📊",["dash"]],["Inventory Dashboard","📦",["invd"]],["Digital Twin","🛰",["map","flow"]],["Equipment Command Center","⚙️",["stn","eq","ast"]],["Engineering Visuals","📐",["conn","pid","ie","calc"]],["Operations","🛢",["dcl","parcel","dgm","rd","ho","wo","pm","ptw","inc","fs"]],["Management Analytics","📊",["kpi","an","bill","val","exec","amc"]],["Knowledge Center","🌍",["ibfpl","sop","emg","case","proj","lib","help"]],["Oil Price Analytics","💧",["oil"]],["Learning Hub","🎓",["mst","acad","learn","plan","trn"]],["Reports","📄",["rp","hs","docs","forms"]],["Admin & Settings","🔧",["inv","rq","ap","lv","dir","notice","us","diag"]]];
+const UI_G=[["সমস্যা সমাধান","🏠",["home","reg"]],["Dashboard","📊",["dash"]],["Inventory Dashboard","📦",["invd"]],["Digital Twin","🛰",["map","flow"]],["Equipment Command Center","⚙️",["stn","eq","ast"]],["Engineering Visuals","📐",["conn","pid","ie","calc"]],["Operations","🛢",["dcl","parcel","dgm","rd","ho","wo","pm","ptw","inc","fs"]],["Management Analytics","📊",["kpi","an","bill","val","exec","amc"]],["Knowledge Center","🌍",["ibfpl","sop","emg","case","proj","lib","help"]],["Oil Price Analytics","💧",["oil"]],["Learning Hub","🎓",["mst","acad","learn","plan","trn"]],["Reports","📄",["rp","hs","docs","forms"]],["Admin & Settings","🔧",["inv","rq","ap","lv","dir","notice","us","diag"]]];
 const uiOpen={};
 function uiGo(t){tab=t;document.body.classList.remove("nvo");draw();window.scrollTo(0,0)}
 function uiTg(i){uiOpen[i]=!document.querySelector('#nv .sg[data-i="'+i+'"]').classList.contains("op");draw()}
@@ -3987,58 +3988,182 @@ draw=function(){const nv=document.getElementById("nv"),sc=nv?nv.scrollTop:0;_uiD
 window.addEventListener("fbready",()=>{if(window.FB&&window.FB.ok)window.FB.onAuth(()=>setTimeout(kvStart,1500))});
 
 /* ===== নতুন প্রথম পেজ: সমস্যা সমাধান (v15) ===== */
+const hmN=s=>String(s||"").normalize("NFC");
+const hmRx=s=>new RegExp(s.normalize("NFC"),"i");
+/* p: 1 = জরুরি (আজই), 2 = ৭ দিনের মধ্যে, 3 = পরিকল্পিত কাজ। অগ্রাধিকার প্রস্তাবিত। */
+function hmR(p,cat,n,m,x,sum,op,te,oem,nv,need,ref,em){return{p,cat,n,m:hmRx(m),x:x?hmRx(x):null,sum,op,te,oem,nv,need,ref:ref||"সাধারণ engineering practice",em:em?1:0}}
 const HM_RULES=[
-{n:"EMERGENCY: তেল leak / গ্যাস বা LEL alarm",em:1,cat:"Fire & Safety",eq:/leak|লিক|\blel\b|gas detect|তেল (পড়|পড়|ছড়|ছড়)|গ্যাস/i,sym:/./,
- op:["সঙ্গে সঙ্গে control room ও shift in-charge-কে ফোনে জানান; site emergency procedure শুরু করুন","নিরাপদ দিকে (বাতাসের উজানে) সরে যান এবং অন্যদের দূরে রাখুন","ওই এলাকায় আগুন, spark বা গাড়ির engine চালু হতে দেবেন না"],
- te:["Emergency in-charge-এর অনুমতি ও gas test ছাড়া এলাকায় ঢুকবেন না","নির্দেশ পেলে অনুমোদিত procedure অনুযায়ী isolation-এ সহায়তা করুন"],
- oem:["Leak-এর স্থায়ী মেরামত শুধু অনুমোদিত দল (mechanical / pipeline)"],
- nv:["Alarm-কে ভুল ধরে অপেক্ষা করবেন না বা detector bypass করবেন না","Leak এলাকায় অনুমোদনহীন যন্ত্র বা switch চালাবেন না"]},
-{n:"EMERGENCY: আগুন / ধোঁয়া / Fire alarm",em:1,cat:"Fire & Safety",eq:/\bfire\b|smoke|\bfa panel\b|ফায়ার|ফায়ার|আগুন|ধোঁয়া|ধোঁয়া|ধোয়া/i,sym:/./,
- op:["যাচাই না হওয়া পর্যন্ত আসল আগুন ধরে নিন; control room ও shift in-charge-কে জানান","Site fire emergency procedure অনুসরণ করুন; নিরাপদ না হলে সরে যান","Fire panel-এর zone / device লেখা নিরাপদ হলে জানান"],
- te:["এলাকা নিরাপদ ঘোষণার পর device address ও panel event log পরীক্ষা করুন","কোনো detector বা loop isolate করতে লিখিত অনুমতি ও বিকল্প নজরদারি লাগবে"],
- oem:["Fire panel-এর program পরিবর্তন"],
- nv:["কারণ না জেনে alarm silence/reset করে ছেড়ে দেবেন না","অনুমতি ছাড়া detector, hooter বা loop বন্ধ করবেন না"]},
-{n:"Communication / SCADA / RTU বিচ্ছিন্ন",cat:"Telecom",eq:/scada|\brtu\b|\bplc\b|network|communication|\bcomm\b|internet|\bofc\b|নেটওয়ার্ক|নেটওয়ার্ক|যোগাযোগ/i,sym:/fail|fault|down|lost|off|error|নেই|বিচ্ছিন্ন|বন্ধ|পাচ্ছি না|আসছে না|কাজ করছে না/i,
- op:["কখন থেকে এবং কোন data/screen বন্ধ, তা জানান","Control room-কে জানান; local reading-এর নজরদারি procedure অনুযায়ী চালান"],
- te:["Panel-এর power ও status LED দেখে ছবি/বিবরণ নিন","Control room-এর অনুমতি ছাড়া restart নয়; সংযোগ ও power supply পরীক্ষা করুন"],
- oem:["Configuration, firmware ও program পরিবর্তন"],
- nv:["অনুমতি ছাড়া RTU/PLC restart বা program download করবেন না","অজানা laptop বা USB লাগাবেন না"]},
-{n:"Grid / incoming power নেই",cat:"Electrical",eq:/grid|incoming|mains|power supply|\bpbs\b|current|electricity|বিদ্যুৎ|কারেন্ট|পাওয়ার|পাওয়ার/i,sym:/fail|off|trip|gone|নেই|চলে গ|বন্ধ|আসছে না|ট্রিপ/i,
- op:["কখন গেছে, DG চালু হয়েছে কি না এবং UPS-এর অবস্থা জানান","নিরাপদ হলে incomer panel-এর indication জানান"],
- te:["Trip indication ও relay flag লিখে রাখুন; কারণ না জেনে বারবার reset/close করবেন না","অনুমোদিত procedure ও PPE-সহ supply পরীক্ষা করুন; backup-এর সময় নজরে রাখুন"],
- oem:["Utility-র line (বিদ্যুৎ সরবরাহকারী) ও relay-এর ভেতরের মেরামত"],
- nv:["Interlock bypass করে DG ও grid একসাথে যুক্ত করবেন না","অনুমতি ও dead প্রমাণ ছাড়া panel-এ হাত দেবেন না"]},
-{n:"Cathodic Protection (TRU / CP) সমস্যা",cat:"Electrical",eq:/\bcp\b|\btru\b|cathodic|\bpsp\b|ক্যাথোডিক/i,sym:/fail|fault|off|low|high|trip|alarm|নেই|কম|বেশি|বন্ধ/i,
- op:["TRU-র DC voltage, current ও reference reading-এর display-র মান জানান","Alarm ও AC supply-এর indication জানান"],
- te:["Isolation করে fuse, termination ও cable পরীক্ষা করুন","Reading আগের record ও design মানের সাথে মেলান"],
- oem:["TRU controller card মেরামত"],
- nv:["অনুমোদন ছাড়া output বা setpoint বদলাবেন না"]},
-{n:"Flow meter / Flow computer সমস্যা",cat:"Flow Computer",eq:/flow ?meter|flow ?computer|coriolis|promass|\bfqi\b|ফ্লো/i,sym:/fail|fault|error|alarm|zero|wrong|mismatch|ভুল|নেই|বন্ধ|মিলছে না|রিডিং/i,
- op:["Display-র alarm code, rate, totalizer ও সময় জানান","Control room-কে জানান; custody transfer চললে in-charge-কে আগে জানান"],
- te:["Event/alarm log সংরক্ষণ করুন; power ও signal wiring পরীক্ষা করুন"],
- oem:["Meter factor, K-factor, configuration ও seal-সংশ্লিষ্ট কাজ"],
- nv:["Totalizer reset বা custody parameter পরিবর্তন করবেন না","অনুমতি ছাড়া seal ভাঙবেন না"]},
-{n:"DG start হচ্ছে না",cat:"Electrical",eq:/\bdg\b|generator|genset|ডিজি|জেনারেটর/i,sym:/start|chalu|cholche na|স্টার্ট|চালু|চলছে না|fail|trip|বন্ধ/i,
- op:["Controller-এর alarm লেখা ও lamp-এর ছবি তুলে group-এ দিন","Fuel level এবং Emergency Stop-এর অবস্থা দেখে জানান","Site-এ এখন কোন supply চালু আছে জানান"],
- te:["Alarm history পড়ুন; কারণ না জেনে বারবার start দেবেন না","Isolation করে starting battery, terminal, fuel supply ও fuse পরীক্ষা করুন","Selector mode ও interlock drawing-এর সাথে মিলিয়ে দেখুন"],
- oem:["Controller-এর parameter বা program পরিবর্তন, engine-এর ভেতরের মেরামত"],
- nv:["Protection বা Emergency Stop bypass করবেন না","DG Auto mode-এ থাকা অবস্থায় engine বা alternator-এ হাত দেবেন না"]},
-{n:"UPS / Battery charger alarm",cat:"Electrical",eq:/\bups\b|battery|charger|ব্যাটারি|চার্জার|ইউপিএস/i,sym:/alarm|fail|fault|low|trip|off|অ্যালার্ম|নষ্ট|কম|বন্ধ|গরম/i,
- op:["Alarm লেখা, LED-এর রং ও সময় জানান","AC input আছে কি না panel-এর indication দেখে জানান","পোড়া গন্ধ, ধোঁয়া বা ফোলা battery দেখলে দূরে থেকে সঙ্গে সঙ্গে জানান"],
- te:["PPE পরে input, output ও DC voltage মেপে OEM manual-এর মানের সাথে মিলান","Ventilation, তাপমাত্রা ও terminal পরীক্ষা করুন","Backup হারালে কোন load বন্ধ হবে আগে নিশ্চিত করুন"],
- oem:["UPS-এর ভেতরের card মেরামত ও setting পরিবর্তন"],
- nv:["Load যাচাই না করে battery breaker খুলবেন না","Battery-র কাছে আগুন, spark বা ঢাকনাহীন tool ব্যবহার করবেন না"]},
-{n:"Transmitter-এর reading ভুল / নেই",cat:"Instrument",eq:/transmitter|\b[pt]t\b|\bdpt\b|pressure|temperature|প্রেশার|ট্রান্সমিটার|তাপমাত্রা/i,sym:/reading|value|zero|bad|wrong|fail|show|ভুল|রিডিং|আসছে না|দেখাচ্ছে না|শূন্য/i,
- op:["Tag number, local display এবং control room-এর reading জানান","Local gauge থাকলে তার reading-ও জানান","Process-এ অস্বাভাবিক কিছু হলে control room ও shift in-charge-কে আগে জানান"],
- te:["Permit নিন; সংশ্লিষ্ট trip ও interlock-এর উপর প্রভাব আগে যাচাই করুন","অনুমোদিত পদ্ধতিতে 4–20 mA loop, termination ও supply পরীক্ষা করুন","Hazardous area-তে শুধু অনুমোদিত intrinsically safe meter ও communicator ব্যবহার করুন"],
- oem:["Sensor module-এর মেরামত"],
- nv:["অনুমতি ছাড়া কোনো trip বা interlock bypass বা force করবেন না","Hazardous area-তে energized Ex enclosure খুলবেন না"]},
-{n:"MOV কাজ করছে না",cat:"Instrument",eq:/\bmov\b|actuator|auma|valve|ভালভ|ভাল্ব/i,sym:/open|close|operate|fault|trip|stuck|fail|হচ্ছে না|খুলছে না|বন্ধ|আটকে/i,
- op:["Valve tag, বর্তমান position ও actuator display-র লেখা জানান","Local / Remote selector-এর অবস্থা জানান; নিজে বদলাবেন না","Control room-কে সঙ্গে সঙ্গে জানান"],
- te:["Permit ও control room-এর অনুমতি নিন","Isolation করে power supply, control wiring ও alarm history পরীক্ষা করুন"],
- oem:["Torque ও limit setting, actuator-এর ভেতরের মেরামত"],
- nv:["Control room-এর অনুমতি ছাড়া valve চালাবেন না","জোর করে handwheel ঘোরাবেন না"]}
+hmR(1,"Fire & Safety","EMERGENCY: তেল leak / গ্যাস বা LEL alarm",
+ "(?<![\\u0980-\\u09FF])লিক|\\bleak|\\blel\\b|gas detect|তেল.{0,20}(বের হ|পড়|পড়ছে|ছড়)|গ্যাস (বের|ছড়)","^(?!.*(তেল|\\boil\\b|\\blel\\b)).*(এসি|\\bac[- ]?\\d|সিলিন্ডার|পানি|বৃষ্টি|টয়লেট|ফ্লাশ)",
+ "চাপে থাকা তেলের leak। অন্য সব কাজের আগে এটি।",
+ ["এখনই control room ও shift in-charge-কে ফোনে জানান; site emergency procedure শুরু করুন","এলাকা ঘিরে দিন; আগুন, spark, গাড়ির engine ও অনুমোদনহীন যন্ত্র দূরে রাখুন","নিরাপদ দূরত্ব থেকে কোথা থেকে, কত ঘনঘন পড়ছে ও কখন দেখা গেছে জানান"],
+ ["অনুমতি, gas test ও PTW ছাড়া কাজ শুরু করবেন না","অনুমোদিত procedure-এ root/isolation valve বন্ধ করে চাপ শূন্য প্রমাণ হলে তবেই fitting/manifold-এ হাত দিন","PT/PG isolate করলে কোন signal, alarm বা trip হারাবে তা আগে control room-এর সাথে ঠিক করুন","তেল পরিষ্কার করুন; মেরামতের পরে leak test করে record রাখুন"],
+ ["Process root valve, pipe বা weld-সংশ্লিষ্ট মেরামত: অনুমোদিত mechanical / pipeline দল"],
+ ["চাপ থাকা অবস্থায় কোনো fitting tight বা loose করবেন না","ফোঁটা কম বলে leak-কে সাধারণ কাজ ধরে অপেক্ষা করবেন না","অনুমতি ছাড়া detector বা trip bypass করবেন না"],
+ "Leak-এর সঠিক tag ও জায়গা, line pressure, root valve আছে কি না, hook-up drawing","চাপে থাকা tube fitting না ঘাঁটা: fitting প্রস্তুতকারকের নির্দেশনা ও শিল্পের safety alert",1),
+hmR(1,"Fire & Safety","Fire alarm panel বন্ধ / অকেজো",
+ "(fire ?alarm|ফায়ার ?(অ্যা|এ)লার্ম|\\bfa panel).{0,40}(বন্ধ|নষ্ট|অকেজো|off|fault|কাজ কর)",null,
+ "আগুন লাগলে স্বয়ংক্রিয় সতর্কতা নাও পাওয়া যেতে পারে।",
+ ["আজই in-charge ও control room-কে লিখিতভাবে জানান: fire alarm system অকেজো","ঠিক না হওয়া পর্যন্ত অনুমোদিত fire watch (পালা করে নজরদারি) ও আগুন জানানোর বিকল্প উপায় চালু করুন","Panel-এ 'Out of service' tag দিন এবং fire extinguisher জায়গায় আছে কি না দেখুন"],
+ ["কেন বন্ধ রাখা হয়েছে আগে লিখে রাখুন (কে, কখন, কী fault)","Power supply, battery, fuse ও panel event log পরীক্ষা করুন; fault zone/device আলাদা করে শনাক্ত করুন","ঠিক হলে zone/device ও hooter test করে record রাখুন"],
+ ["Panel card, loop program ও configuration"],
+ ["কারণ না জেনে বা বিকল্প নজরদারি ছাড়া panel বন্ধ রাখবেন না","এই অবস্থায় জরুরি না হলে hot work করবেন না"],
+ "Panel make/model, বন্ধ রাখার কারণ ও তারিখ, event log","Fire system impairment: জানানো, fire watch ও tag (NFPA-ভিত্তিক fire code)"),
+hmR(1,"Fire & Safety","EMERGENCY: আগুন / ধোঁয়া / Fire alarm",
+ "\\bfire\\b|smoke|ফায়ার|আগুন|ধোঁয়া|ধোয়া","বন্ধ|অকেজো|নষ্ট|extinguisher",
+ "যাচাই না হওয়া পর্যন্ত আসল আগুন ধরে নিন।",
+ ["Control room ও shift in-charge-কে জানান; site fire emergency procedure অনুসরণ করুন","নিরাপদ না হলে সরে যান","নিরাপদ হলে fire panel-এর zone / device লেখা জানান"],
+ ["এলাকা নিরাপদ ঘোষণার পরে device ও event log পরীক্ষা করুন"],["Fire panel-এর program পরিবর্তন"],
+ ["কারণ না জেনে alarm silence/reset করে ছেড়ে দেবেন না","অনুমতি ছাড়া detector, hooter বা loop বন্ধ করবেন না"],
+ "Zone, device address, সময়",null,1),
+hmR(1,"Fire & Safety","Siren / emergency alarm অকেজো (contactor)",
+ "সাইরেন|siren|hooter|হুটার",null,"বিপদে সবাইকে সতর্ক করার ব্যবস্থা অকেজো।",
+ ["In-charge-কে জানান এবং বিকল্প সতর্কবার্তার উপায় (ফোন, hand siren, ডাক) ঠিক করে সবাইকে জানান"],
+ ["Isolation ও dead প্রমাণের পরে contactor-এর coil voltage, contact, overload ও control wiring পরীক্ষা করুন","নষ্ট হলে nameplate দেখে একই coil voltage, utilization category ও rating-এর contactor দিন","জানিয়ে function test করুন; শুধু অনুমোদিত সময়ে"],
+ ["সাধারণত প্রয়োজন নেই; panel-এর design বদল লাগলে অনুমোদন নিন"],
+ ["Contactor-এর armature কাঠি/টেপ দিয়ে চেপে বা jumper দিয়ে চালু রাখবেন না","আন্দাজে rating বেছে contactor বদলাবেন না"],
+ "Contactor make, model, coil voltage, current rating; control drawing"),
+hmR(1,"Fire & Safety","ঝুলে/পড়ে থাকা controller, তার বা cable",
+ "ছিঁড়|(তার|ক্যাবল|কেবল|কন্ডাক্টর|cable).{0,25}(পড়ে|ঝুল)",null,"পড়ে থাকা অংশে বিদ্যুৎ থাকতে পারে।",
+ ["কেউ ধরবে না; জায়গা ঘিরে দিন","In-charge ও I&E-কে জানান; দূর থেকে ছবি দিন"],
+ ["অংশটি কী (solar controller, light controller, fence বা অন্য cable) আগে শনাক্ত করুন","Supply isolate, lock-tag ও voltage নেই প্রমাণ করার পরে হাত দিন; solar panel ও battery-র দিক থেকেও supply আসতে পারে","Mounting, gland ও cable মেরামত করে insulation পরীক্ষা করুন"],
+ ["প্রয়োজন অনুযায়ী vendor"],["Dead প্রমাণ না করে পড়ে থাকা তার বা controller ধরবেন না","ভেজা অবস্থায় কাজ করবেন না"],
+ "এটি কোন system-এর controller (to be confirmed), supply কোথা থেকে","Voltage নেই প্রমাণ করা: OSHA 1910.333(b)"),
+hmR(1,"Instrument","MOV: display নেই / শুধু handwheel / চলে না",
+ "(\\bmov\\b|\\bmob\\b|motor operated|ভালভ|ভাল্ভ|ভাল্ব|ভাল্প|\\bvalve\\b).{0,90}(ডিসপ্লে|display|হুইল|handwheel|fail|কাজ করছে না|চলছে না|trip|alarm|বন্ধ হচ্ছে না|খুলছে না|stuck|আটকে)","লাইট|বাল্ব নষ্ট|\\blight\\b",
+ "জরুরি সময়ে দূর থেকে valve বন্ধ করা নাও যেতে পারে।",
+ ["Control room-কে জানান: remote থেকে অবস্থা দেখা ও চালানো যাচ্ছে কি না","Valve-এর বর্তমান position ও Local/Remote selector-এর অবস্থা জানান","Handwheel চালাতে হলে control room-এর অনুমতি ও procedure অনুযায়ী চালান"],
+ ["আগে আলাদা করুন: শুধু display নষ্ট, নাকি power/control-ও নেই","অনুমতি নিয়ে isolate করে 3-phase/control supply, fuse ও alarm পরীক্ষা করুন; model অনুযায়ী actuator battery দেখুন","মেরামতের পরে control room-এর সাথে open/close status ও remote command যাচাই করুন (অনুমোদিত partial/full stroke)"],
+ ["Torque ও limit setting, display/control card, actuator-এর ভেতরের মেরামত"],
+ ["অনুমতি ছাড়া valve চালাবেন না","Handwheel-এ lever বা pipe লাগিয়ে বাড়তি জোর দেবেন না","Ex enclosure-এর cover অনুমোদিত procedure ছাড়া খুলবেন না"],
+ "Actuator make/model/serial, tag, battery আছে কি না, alarm লেখা","নিরাপত্তার valve সবসময় সচল রাখা: 49 CFR 195.420; handwheel সতর্কতা: actuator OEM manual"),
+hmR(1,"Instrument","Pressure / Temperature transmitter: display বা reading নেই",
+ "(\\btt|\\bpt|ট্রান্সমিটার|transmitter).{0,50}(নষ্ট|ডিসপ্লে|display|reading|রিডিং|ভুল|দেখা যায় না|বন্ধ|fault|error|আসছে না)","লিক|leak|তেল",
+ "Line-এর pressure/temperature নজরদারি দুর্বল হতে পারে।",
+ ["Control room-কে tag জানান; SCADA-তে মান আসছে কি না জিজ্ঞেস করুন","অনুমোদিত বিকল্প gauge/point থাকলে তার reading নিয়ম করে লিখুন","Display-র লেখা বা ছবি দিন; যন্ত্রের cover খুলবেন না"],
+ ["আগে আলাদা করুন: শুধু LCD নষ্ট, নাকি 4-20 mA signal-ও নেই","Permit ও gas test নিয়ে loop-এর voltage ও current মাপুন; terminal, পানি ঢোকা, gland ও surge protector দেখুন","বদলালে range, unit, tag ও অনুমোদিত configuration মিলিয়ে calibration ও loop check করুন"],
+ ["Sensor module ও electronics-এর ভেতরের মেরামত; certificate-সহ প্রতিস্থাপন"],
+ ["অনুমতি ছাড়া interlock/trip বা loop bypass করবেন না","Hazardous area-তে চালু যন্ত্রের Ex cover খুলবেন না","আন্দাজে range বা calibration বদলাবেন না"],
+ "Tag, make/model/serial, কোনটি নষ্ট (TT না PT), SCADA-তে মান আছে কি না"),
+hmR(1,"Flow Computer","Flow meter অকেজো / reading ভুল",
+ "(flow ?meter|ফ্লো ?মিটার|coriolis|promass|\\bfqi\\b).{0,60}(অকেজো|নষ্ট|fail|fault|error|alarm|zero|ভুল|বন্ধ|মিলছে না|নেই)",null,
+ "পরিমাপ ও হিসাব, এবং এর উপর নির্ভর করলে leak detection, প্রভাবিত হতে পারে।",
+ ["Control room ও in-charge-কে জানান; কখন থেকে অকেজো তা লিখুন","Custody বা leak detection-এ এই meter ব্যবহার হয় কি না control room থেকে নিশ্চিত করে বিকল্প পদ্ধতি চালু করান"],
+ ["Alarm/event log সংরক্ষণ করুন; power, fuse, earthing, signal ও communication wiring পরীক্ষা করুন","দুটি meter একসাথে অকেজো হলে common কারণ (supply, surge, cable, panel) আগে খুঁজুন"],
+ ["Sensor/transmitter electronics, K-factor, zero, configuration, proving ও seal"],
+ ["Totalizer reset বা custody parameter বদলাবেন না","অনুমতি ছাড়া seal ভাঙবেন না বা zero করবেন না"],
+ "Meter make/model/serial, alarm code, custody না monitoring, leak detection-এর input কি না","SCADA দিয়ে নিয়ন্ত্রিত pipeline-এ alarm ব্যবস্থাপনা: 49 CFR 195.446; leak detection: 195.444"),
+hmR(1,"Flow Computer","Flow computer module সমস্যা",
+ "(flow ?computer|ফ্লো ?কম্পিউটার).{0,60}(সমস্যা|নষ্ট|fail|fault|error|alarm|বন্ধ)",null,"পরিমাণের হিসাব ও report প্রভাবিত হতে পারে।",
+ ["Alarm code, কোন module এবং কখন থেকে তা জানান; control room-কে জানান"],
+ ["কিছু করার আগে অনুমোদিত পদ্ধতিতে report, event log ও configuration backup নিশ্চিত করুন","Module LED, power ও connector পরীক্ষা করুন"],
+ ["Module বদল, configuration ও firmware"],["Backup ও অনুমতি ছাড়া restart, module খোলা বা বদল করবেন না","Totalizer ও custody parameter বদলাবেন না"],
+ "Make/model, module নাম, alarm লেখা"),
+hmR(1,"Electrical","DG start হচ্ছে না",
+ "(\\bdg\\b|ডিজি|জেনারেটর|generator).{0,80}(start|স্টার্ট|চালু হ|অন হ|on হ|চলছে না|fail)",null,"Grid গেলে backup পাওয়া যাবে না।",
+ ["In-charge-কে জানান: backup DG পাওয়া যাচ্ছে না","Controller-এর alarm, fuel level ও Emergency Stop-এর অবস্থা জানান","Grid ও UPS/DC battery-র অবস্থা নজরে রাখুন"],
+ ["Battery-র rest ও cranking voltage, terminal, cable, battery charger ও engine alternator পরীক্ষা করুন; অনুমোদিত load test করুন","Battery দুর্বল হলে একই voltage ও উপযুক্ত capacity-র battery দিন","ঠিক হলে অনুমোদিত test run করে Auto mode-এ ফিরিয়ে record রাখুন"],
+ ["Controller program ও engine-এর ভেতরের মেরামত"],
+ ["Protection বা Emergency Stop bypass করবেন না","Auto mode-এ রেখে engine বা battery-তে কাজ করবেন না","Battery-র কাছে spark করবেন না বা উল্টো polarity দেবেন না"],
+ "DG rating, battery voltage/Ah, charger অবস্থা, controller alarm"),
+hmR(2,"Electrical","DG unbalanced load দেখায়",
+ "(\\bdg\\b|ডিজি|জেনারেটর|generator).{0,80}(ব্যাল|ব্যালান্স|আনব্যাল|unbalanc|load)|আনব্যাল|unbalanc",null,"তিন phase-এ load সমান নয়, অথবা মাপায় ভুল।",
+ ["Alarm-এর সময়, তিন phase-এর current ও তখন কী কী চলছিল লিখুন"],
+ ["Clamp meter দিয়ে তিন phase-এর current মেপে controller-এর reading-এর সাথে মিলান","Single-phase load (AC, light, charger) কোন phase-এ আছে তালিকা করে অনুমোদিত shutdown-এ ভাগ করুন","Loose neutral/termination, CT ও phase voltage পরীক্ষা করুন"],
+ ["Controller-এর protection setting"],["Alarm বন্ধ করতে setting বাড়াবেন না","চালু অবস্থায় CT-র secondary খুলবেন না"],
+ "তিন phase-এর current ও voltage, DG rating, unbalance setting"),
+hmR(1,"Electrical","Battery charger অকেজো",
+ "(চার্জার|charger).{0,40}(অকেজো|নষ্ট|fail|fault|trip|বন্ধ|সমস্যা)","সোলার|solar|মোবাইল","DC supply-র backup কমে গেছে; অন্যটিও গেলে DC বন্ধ হতে পারে।",
+ ["In-charge-কে জানান; অন্য charger-এর status ও DC voltage নিয়ম করে লিখুন"],
+ ["চালু charger-টি পুরো load ও battery নিতে পারছে কি না drawing ও reading থেকে যাচাই করুন","Isolation করে (AC ও battery দুই দিক) fuse/MCB, input phase, alarm ও connection পরীক্ষা করুন"],
+ ["Power card, SCR/IGBT module ও controller মেরামত"],
+ ["DC breaker বা fuse আন্দাজে বন্ধ/খুলবেন না","Battery terminal short করবেন না","Charger setting আন্দাজে বদলাবেন না"],
+ "Charger make/model, DC voltage, load current, alarm"),
+hmR(1,"Electrical","UPS / Inverter alarm",
+ "(\\bups\\b|ইউপিএস|ইনভা.?টার|inverter).{0,40}(alarm|fail|fault|trip|বন্ধ|নষ্ট|সমস্যা|error)","লক","গুরুত্বপূর্ণ load-এর backup ঝুঁকিতে থাকতে পারে।",
+ ["Alarm লেখা ও panel indication জানান; control room-কে জানান"],
+ ["Alarm log, input supply, DC voltage, ventilation পরীক্ষা করুন"],["Power module ও firmware"],
+ ["কোন load-এ প্রভাব পড়বে না জেনে UPS বন্ধ বা bypass করবেন না"],"Make/model, alarm code"),
+hmR(1,"Electrical","Voltage stabilizer সমস্যা / bypass",
+ "স্ট্যাব|stabili",null,"Bypass থাকলে যন্ত্র সরাসরি ওঠানামা করা voltage পায়।",
+ ["In-charge-কে জানান; bypass চললে তা লিখে panel-এ tag দিন","High/low voltage বা phase হারানো দেখলে সাথে সাথে জানান"],
+ ["তিন phase-এর input ও output voltage সময়সহ log করুন; কোন phase নেই তা উৎসের দিক থেকে ধাপে ধাপে খুঁজুন","Bypass অবস্থায় load-এর over/under voltage ও phase failure protection আছে কি না যাচাই করুন","Isolation করে carbon brush/servo motor বা SCR/relay, control card, sensing fuse, contactor ও termination পরীক্ষা করুন (type অনুযায়ী)","High/low-এ panel trip করলে relay setting নয়, আগে stabilizer ও incoming voltage-এর কারণ খুঁজুন"],
+ ["Control card, servo/transformer winding মেরামত"],
+ ["Bypass-কে স্থায়ী সমাধান বানাবেন না","Trip বন্ধ করতে protection relay setting বাড়াবেন না বা bypass করবেন না","চালু অবস্থায় stabilizer-এর ভেতরে হাত দেবেন না"],
+ "Make/model/kVA, type, input/output voltage log, bypass-এর তারিখ"),
+hmR(1,"Electrical","বৃষ্টিতে light/circuit নিজে বন্ধ হয়",
+ "বৃষ্টি.{0,90}(লাইট|light).{0,90}(বন্ধ|trip|ট্রিপ|অফ)|বৃষ্টি.{0,60}(ট্রিপ|trip)",null,"পানি ঢুকে earth leakage হওয়ার সম্ভাবনা (যাচাই করতে হবে)।",
+ ["কোন light ও কোন breaker বন্ধ হয় জানান; ভেজা অবস্থায় switch/fitting ধরবেন না","বারবার ON করবেন না"],
+ ["Isolation ও dead প্রমাণের পরে fitting, junction box, gland, joint-এ পানি খুঁজুন","Circuit-ভিত্তিক insulation resistance মাপুন (sensitive device আলাদা করে)","Seal/gasket/gland/fitting বদলে সঠিক IP ও Ex rating রাখুন; RCD/earthing পরীক্ষা করুন"],
+ ["সাধারণত প্রয়োজন নেই"],["RCD/ELCB বা protection bypass করবেন না","বড় rating-এর MCB/fuse লাগাবেন না"],
+ "Circuit নম্বর, কোন device trip করে, IR reading"),
+hmR(1,"Electrical","Electric / battery room-এ বৃষ্টির পানি পড়ে",
+ "(বৃষ্টি.{0,40}পানি|পানি.{0,40}(পড়ে|ঢোকে|চুয়)).*|(ব্যাটারি|battery|ইলেকট্রিক|electric).{0,60}পানি",null,"বিদ্যুৎ যন্ত্রের ঘরে পানি: shock ও short circuit-এর ঝুঁকি।",
+ ["In-charge-কে জানান; পানি পড়ার জায়গার নিচে/পাশে কোন panel বা battery আছে জানান","ভেজা মেঝেতে panel চালাবেন না"],
+ ["প্রয়োজনে অনুমতি নিয়ে ঝুঁকিতে থাকা অংশ isolate করুন","শুকানোর পরে panel, cable entry ও battery পরীক্ষা করুন"],
+ ["ছাদ/waterproofing মেরামত: civil দল"],["চালু panel-এর ওপর হাত দিয়ে plastic বা কাপড় বসাবেন না","ভেজা যন্ত্র পরীক্ষা ছাড়া চালু করবেন না"],
+ "পানি পড়ার ছবি, নিচের equipment"),
+hmR(2,"Other","AC-র gas (refrigerant) leak",
+ "(এসি|\\bac\\b).{0,70}(গ্যাস|সিলিন্ডার).{0,40}(লিক|leak)|(গ্যাস|refrigerant).{0,30}(লিক|leak).{0,40}(এসি|\\bac\\b)",null,"Cooling কমবে; ঘর গরম হলে battery-র আয়ু কমে।",
+ ["জানান এটি AC-এর gas নাকি আলাদা কোনো cylinder (to be confirmed); আলাদা cylinder বা তীব্র গন্ধ হলে সরে গিয়ে জরুরি হিসেবে জানান","ঘরের temperature লিখুন ও বায়ু চলাচল রাখুন"],
+ ["AC-র isolation দিন; ঘরের অন্য AC যথেষ্ট কি না দেখুন"],["প্রশিক্ষিত HVAC technician: leak খোঁজা, মেরামত, leak test, vacuum ও nameplate অনুযায়ী gas charge"],
+ ["Leak ঠিক না করে শুধু gas ভরবেন না","Nameplate-এর বাইরে অন্য gas দেবেন না","Leak-এর কাছে আগুন বা brazing অনুমতি ছাড়া করবেন না"],
+ "AC make/model, refrigerant type, কোন ঘর","Battery room-এর তাপ ও ventilation: IEEE 1635 / ASHRAE 21"),
+hmR(2,"Other","AC নষ্ট / error code",
+ "(এসি|\\bac[- ]?0?\\d|\\bac\\b).{0,70}(নষ্ট|সমস্যা|চালু হ|বন্ধ|error|\\be\\d\\b|হয়ে আছে|দেখাচ্ছে)|\\(?e\\d\\)?.{0,20}সমস্যা","গ্যাস|সিলিন্ডার|ইনভা","Telecom/battery room গরম হলে যন্ত্র ও battery ঝুঁকিতে পড়ে।",
+ ["ঘরের temperature দিনে কয়েকবার লিখুন; অন্য AC চলছে কি না জানান","AC-র brand, model ও error code-এর ছবি দিন"],
+ ["Breaker, supply voltage, filter, indoor-outdoor fan পরীক্ষা করুন","E1/E3-এর মানে brand ও model ভেদে আলাদা: ওই model-এর service manual দেখে তবেই কারণ ধরুন"],
+ ["PCB, compressor ও refrigerant circuit: HVAC technician"],["Error code-এর মানে অন্য brand থেকে ধরে নেবেন না","বারবার reset করবেন না বা protection bypass করবেন না"],
+ "Brand, model, error code, ঘরের temperature","Error code-এর অর্থ প্রস্তুতকারকভেদে আলাদা"),
+hmR(2,"RTU","RTU panel-এর fan অকেজো",
+ "\\brtu\\b.{0,60}(ফ্যান|fan)",null,"Panel-এর ভেতরে তাপ বাড়তে পারে।",
+ ["Panel বা ঘরে অতিরিক্ত গরম/alarm আছে কি না জানান"],["Panel temperature নজরে রাখুন; অনুমতি নিয়ে fan-এর supply, fuse, filter ও thermostat দেখুন","একই voltage, size ও airflow-এর fan দিন"],
+ ["সাধারণত প্রয়োজন নেই"],["অনুমতি ছাড়া RTU-র power বন্ধ করবেন না","চালু panel-এর ভেতরে ঢিলা tool ব্যবহার করবেন না"],"Fan-এর voltage, size, model"),
+hmR(2,"RTU","RTU temperature controller সমস্যা",
+ "(temperature controller|টেম্পারেচার ?কন.?ট্রোলার)",null,"Controller বন্ধ থাকলে cooling বা alarm কাজ নাও করতে পারে।",
+ ["কেন বন্ধ রাখা হয়েছে, কোন signal এখনো যাচ্ছে এবং panel temperature জানান"],["Drawing দেখে signal কোথায় যায় (fan, alarm, SCADA) শনাক্ত করুন","Sensor, wiring ও output contact পরীক্ষা করুন; বন্ধ থাকাকালে বিকল্পভাবে temperature দেখুন"],
+ ["Controller/RTU configuration"],["Drawing না দেখে signal-এর তার খুলবেন না বা jumper দেবেন না"],"Make/model, drawing, signal কোথায় যাচ্ছে"),
+hmR(2,"SCADA","Communication / SCADA / RTU বিচ্ছিন্ন",
+ "(scada|\\brtu\\b|\\bplc\\b|network|communication|\\bcomm\\b|internet|\\bofc\\b|নেটওয়ার্ক|যোগাযোগ).{0,60}(fail|fault|down|lost|offline|নেই|বিচ্ছিন্ন|পাচ্ছি না|আসছে না|কাজ করছে না|বন্ধ)","ফ্যান|fan|কন.?ট্রোলার|\\bac[- ]?\\d|এসি|গ্লাস","দূর থেকে নজরদারি প্রভাবিত।",
+ ["কখন থেকে কোন data/screen বন্ধ জানান; control room-এর সাথে বিকল্প নজরদারি ঠিক করুন"],["Power ও status LED দেখুন; অনুমতি ছাড়া restart নয়"],["Configuration, firmware ও program"],
+ ["অনুমতি ছাড়া RTU/PLC restart বা program download করবেন না","অজানা laptop বা USB লাগাবেন না"],"কোন link, কখন থেকে"),
+hmR(2,"Telecom","Station-এ telephone / যোগাযোগ মাধ্যম নেই",
+ "টেলিফোন.{0,20}(নাই|নেই|নষ্ট|বন্ধ)|telephone.{0,20}(নাই|নেই|fault)",null,"জরুরি অবস্থায় যোগাযোগ বাধাগ্রস্ত হতে পারে।",
+ ["এখনই বিকল্প যোগাযোগ (অনুমোদিত mobile/radio নম্বর) ঠিক করে station ও control room-এ টাঙান"],["স্থায়ী ব্যবস্থার জন্য in-charge-এর মাধ্যমে চাহিদা দিন"],["Telecom/vendor"],
+ ["বিকল্প যোগাযোগ যাচাই না করে বিষয়টি ফেলে রাখবেন না","Hazardous area-তে অনুমোদনহীন phone/radio ব্যবহার করবেন না"],"বর্তমানে কীভাবে যোগাযোগ হয়"),
+hmR(2,"Electrical","DC-AC inverter / panel-এর lock ভাঙা",
+ "(ইনভা.?টার|inverter|প্যানেল|panel).{0,30}লক",null,"যে কেউ খুলে ভেতরের live অংশে যেতে পারে।",
+ ["Panel বন্ধ রাখুন, সতর্কতা চিহ্ন দিন, অনুমোদিত ব্যক্তি ছাড়া কাছে যেতে দেবেন না"],["একই ধরনের lock বসান; enclosure-এর IP rating ঠিক রাখুন"],["সাধারণত প্রয়োজন নেই"],["Tape বা তার দিয়ে বেঁধে স্থায়ীভাবে রাখবেন না","চালু অবস্থায় ভেতরে drill করবেন না"],"Lock-এর ধরন/ছবি"),
+hmR(2,"Electrical","High mast / street light অকেজো",
+ "হাই ?মাস্ট|high ?mast|স্ট্র(ী|ি)ট ?লাইট|street ?light",null,"রাতে নিরাপত্তা ও কাজের আলো কমে।",
+ ["কোন pole, পুরো না অর্ধেক জ্বলে, রাতে ছবি দিন"],["Isolation করে MCB, timer/photocell, contactor, cable, driver ও LED module পরীক্ষা করুন","অর্ধেক জ্বললে সাধারণত LED module/driver দেখুন (যাচাই করতে হবে)","High mast-এর উচ্চতার কাজ অনুমোদিত দল, PTW ও lowering/lifting procedure অনুযায়ী"],["High mast winch/rope: প্রশিক্ষিত দল"],["Lowering ব্যবস্থা পরীক্ষা না করে নামাবেন না বা নিচে দাঁড়াবেন না","Fall protection ছাড়া উপরে উঠবেন না"],"Pole নম্বর, fitting rating"),
+hmR(3,"Electrical","Solar light সমস্যা",
+ "সোলার|solar|\\bs\\.? ?s\\.? ?l",null,"Panel, battery, controller বা lamp-এর যেকোনো একটি দায়ী হতে পারে।",
+ ["কোন light, একদম জ্বলে না নাকি অল্পক্ষণ জ্বলে, জানান"],["Panel পরিষ্কার ও ছায়া দেখুন","রোদে panel voltage ও charging current, তারপর battery voltage ও capacity, controller ও LED মাপুন","অল্পক্ষণ জ্বললে আগে battery ও charging যাচাই করুন"],["সাধারণত vendor warranty থাকলে vendor"],["Battery terminal short বা উল্টো polarity করবেন না","Fall protection ছাড়া pole-এ উঠবেন না"],"Light নম্বর, panel/battery/controller rating"),
+hmR(3,"Electrical","Tube light / bulb / valve-এর উপরের light নষ্ট",
+ "টিউব|বাল্ব|\\bbulb|tube ?light|লাইট.{0,40}(নষ্ট|অকার্যকর)","সোলার|solar|\\bs\\.? ?s\\.? ?l|হাই ?মাস্ট|স্ট্র(ী|ি)ট|street|বৃষ্টি","আলো কম; কোথাও Ex rated fitting থাকতে পারে।",
+ ["জায়গা ও সংখ্যা জানান; খুলে পড়া fitting থাকলে ঘিরে দিন ও switch বন্ধ রাখুন"],["Isolation করে lamp, holder, driver ও supply পরীক্ষা করুন","Valve/process এলাকায় fitting-এর Ex marking মিলিয়ে হুবহু অনুমোদিত part দিন; permit নিন","খুলে পড়া fitting-এর mounting ঠিক করুন"],["প্রয়োজন নেই"],["Hazardous area-তে সাধারণ bulb/fitting লাগাবেন না","চালু অবস্থায় holder খুলবেন না"],"সংখ্যা, wattage, Ex marking"),
+hmR(3,"Mechanical","Exhaust / room fan নষ্ট",
+ "(ফ্যান|\\bfan\\b)","\\brtu\\b|কন.?ট্রোলার","বায়ু চলাচল কমে।",
+ ["কোন ঘরের fan জানান; battery room-এর exhaust হলে জরুরি হিসেবে জানান (hydrogen জমতে পারে)"],["Isolation করে switch, capacitor, motor ও supply পরীক্ষা করুন"],["প্রয়োজন নেই"],["চালু অবস্থায় হাত দেবেন না"],"কোন ঘর, rating"),
+hmR(3,"Electrical","Multiplug নষ্ট / প্রয়োজন",
+ "মাল্টি ?প্লাগ|multi ?plug",null,"নতুন লাগবে।",["পোড়া বা ঢিলা multiplug ব্যবহার বন্ধ করুন"],["Load দেখে মানসম্মত, earth-যুক্ত multiplug দিন; পোড়ার কারণ থাকলে socket পরীক্ষা করুন"],["প্রয়োজন নেই"],["একটির সাথে আরেকটি multiplug জুড়বেন না","বেশি load (AC, heater) লাগাবেন না"],"কোথায় ও কী load"),
+hmR(3,"Other","দরজার lock / গেটের চাকা নষ্ট",
+ "(দরজা|গেট|door|gate).{0,30}(লক|লোক|চাকা|lock)",null,"Station-এর security বা ব্যবহার প্রভাবিত।",["In-charge-কে জানান; station-এর security ঠিক রাখুন"],["Civil/maintenance-এ work request দিন"],["প্রয়োজন নেই"],["জরুরি বের হওয়ার পথ আটকে রাখবেন না"],"কোন দরজা/গেট, ছবি"),
+hmR(3,"Other","Toilet flush সমস্যা","ফ্লাশ|flush",null,"Plumbing কাজ।",["জানান পানি নষ্ট হচ্ছে কি না"],["Plumbing work request দিন"],["প্রয়োজন নেই"],["পানি বিদ্যুৎ যন্ত্রের দিকে যেতে দেবেন না"],"ছবি"),
+hmR(3,"Other","Drain ভাঙা / কাজ বাকি","ড্রেন|drain.{0,30}(ভাঙ|বাকি|block)",null,"পানি জমলে মাটি ও foundation-এর ক্ষতি হতে পারে।",["কোন কোণে, পানি জমছে কি না, ছবি দিন"],["Civil work request দিন; cable trench/equipment-এর দিকে পানি যায় কি না দেখুন"],["Civil contractor"],["অনুমতি ছাড়া station-এ মাটি খুঁড়বেন না (underground cable ও pipeline)"],"ছবি ও দৈর্ঘ্য"),
+hmR(2,"Other","রাস্তা / মাটি ধসে গেছে","(রাস্তা|মাটি).{0,50}(ধস|ধ্বস|ভাঙ)",null,"যাতায়াত ঝুঁকিতে; pipeline right-of-way কাছে কি না যাচাই দরকার।",["জায়গা চিহ্নিত করে গাড়ি/লোক সাবধান করুন; ছবি ও pipeline/ROW থেকে দূরত্ব জানান"],["Civil ও pipeline দলকে পরিদর্শনে পাঠানোর অনুরোধ দিন; বৃষ্টির পরে আবার দেখুন"],["Civil contractor"],["Pipeline বা cable route না জেনে মাটি কাটা/ভরার যন্ত্র চালাবেন না"],"অবস্থান, মাপ, ছবি"),
+hmR(3,"Other","কাচ ভেঙেছে","গ্লাস|কাঁচ|কাচ|\\bglass",null,"কাটা লাগা, ধুলা-পানি ঢোকা ও security-র ঝুঁকি।",["কাছে যাওয়া সীমিত করুন; ঘটনার সময় ও ছবি জানান"],["অস্থায়ীভাবে ঘর বন্ধ রাখার ব্যবস্থা ও civil work request; বাইরের আঘাত সন্দেহ হলে security-কে জানান"],["প্রয়োজন নেই"],["খালি হাতে ভাঙা কাচ ধরবেন না"],"ছবি"),
+hmR(3,"Mechanical","Blower মেরামতের পরে ফেরত আসেনি","ব্লোয়ার|blower",null,"Follow-up দরকার।",["Station-এ বিকল্প আছে কি না জানান"],["RT-তে অবস্থা, দায়িত্বপ্রাপ্ত ব্যক্তি ও ফেরতের তারিখ লিখে follow-up করুন"],["Repair vendor"],["অনুমোদনহীন বিকল্প যন্ত্র hazardous area-তে চালাবেন না"],"পাঠানোর তারিখ, বর্তমান অবস্থা"),
+hmR(1,"Electrical","Grid / incoming power নেই",
+ "(grid|incoming|mains|\\bpbs\\b|বিদ্যুৎ|কারেন্ট).{0,40}(fail|off|trip|gone|নেই|চলে গ|আসছে না|ট্রিপ)",null,"Backup-এর উপর চলছে কি না দেখতে হবে।",
+ ["কখন গেছে, DG চালু হয়েছে কি না ও UPS অবস্থা জানান"],["Trip indication ও relay flag লিখুন; কারণ না জেনে বারবার close করবেন না"],["বিদ্যুৎ সরবরাহকারীর line ও relay-র ভেতরের কাজ"],
+ ["Interlock bypass করে DG ও grid একসাথে যুক্ত করবেন না","অনুমতি ও dead প্রমাণ ছাড়া panel-এ হাত দেবেন না"],"Trip indication, সময়"),
+hmR(2,"Electrical","Cathodic Protection (TRU / CP) সমস্যা",
+ "(\\bcp\\b|\\btru\\b|cathodic|\\bpsp\\b|ক্যাথোডিক).{0,60}(fail|fault|off|low|high|trip|alarm|নেই|কম|বেশি|বন্ধ)",null,"Pipeline-এর ক্ষয়রোধ প্রভাবিত হতে পারে।",
+ ["TRU-র DC voltage, current ও reference reading জানান"],["Isolation করে fuse, termination ও cable দেখুন; আগের record ও design মানের সাথে মিলান"],["TRU controller card"],["অনুমোদন ছাড়া output বা setpoint বদলাবেন না"],"Reading ও design মান")
 ];
+
 const hmDigits=s=>s.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
 function hmStations(t){
   t=hmDigits(t);const f=[];
@@ -4048,21 +4173,99 @@ function hmStations(t){
   if(/sa?[iy]e?dpur|সৈয়দপুর|সৈয়দপুর/i.test(t))f.push(/\bdt\b/i.test(t)?"Saidpur DT (নিশ্চিত করুন)":"RT Saidpur");
   return [...new Set(f)];
 }
-const hmMatch=t=>{const h=HM_RULES.filter(r=>r.eq.test(t)&&r.sym.test(t));return h.filter(r=>r.em).concat(h.filter(r=>!r.em))};
+const hmMatch=t=>{const q=hmDigits(hmN(t)).replace(/\s+/g," ");return HM_RULES.map((r,i)=>[r,i]).filter(([r])=>r.m.test(q)&&!(r.x&&r.x.test(q))).sort((a,b)=>b[0].em-a[0].em||a[0].p-b[0].p||a[1]-b[1]).map(a=>a[0])};
+const HM_P={0:["🚨","EMERGENCY — এখনই ফোন করুন"],1:["🔴","জরুরি — আজই"],2:["🟠","৭ দিনের মধ্যে"],3:["🟢","পরিকল্পিত কাজ"],9:["⚪","মিল পাওয়া যায়নি"]};
+const hmTop=h=>!h.length?9:h[0].em&&h[0].n.startsWith("EMERGENCY")?0:h[0].p;
+const hmPri=t=>hmTop(hmMatch(t));
+function hmParse(text){
+ const items=[],dates={};let stn="",sec="",cur=null,date="";
+ for(const raw of hmN(text).split(/\r?\n/)){
+  const line=raw.trim();if(!line)continue;
+  const d=hmDigits(line);
+  const it=d.match(/^\(?\s*(\d{1,2})\s*(?:\)\s*=?|=|।|\.(?!\d)|\|)\s*(.*)$/);
+  if(it){const off=line.length-it[2].length;cur={stn,sec,no:it[1],text:line.slice(off).trim()};items.push(cur);continue}
+  const sv=d.match(/(?:\bsv|এসভি)\s*[-–=:.]?\s*0?([1-5])(?!\d)/i);
+  if(sv&&line.length<60){stn="SV-"+sv[1];sec="";cur=null;continue}
+  if(line.length<60&&/^(rt\s+)?(parbatipur|saidpur|পার্বতীপুর)/i.test(line)){stn=/saidpur/i.test(line)?"RT Saidpur":"RT Parbatipur";sec="";cur=null;continue}
+  const dt=d.match(/(?<!\d)(\d{1,2})[-/.](\d{1,2})[-/.](20\d\d)(?!\d)/);
+  if(dt&&line.length<40){const v=`${dt[3]}-${dt[2].padStart(2,"0")}-${dt[1].padStart(2,"0")}`;if(stn)dates[stn]=v;else date=v;cur=null;continue}
+  if(/^[❀*•●#]/.test(line)||/^\(.*সমস্যা.*\)$/.test(line)||/^(অন্যান্য সমস্যা|টেলিকম রুম)\s*:?$/.test(line)){sec=line.replace(/^[❀*•●#\s(]+|[)\s:]+$/g,"");cur=null;continue}
+  if(/রিপোর্ট|সমস্যা ?সমূহ|সমস্যাসমূহ/.test(line)&&line.length<50){cur=null;continue}
+  if(cur)cur.text+=" "+line;
+ }
+ items.forEach(x=>{x.date=dates[x.stn]||date;x.text=x.text.replace(/["\s]+$/,"")});
+ return items.filter(x=>x.text);
+}
+const hmShort=(s,n=90)=>s.length>n?s.slice(0,n)+"…":s;
+function hmGuide(r){return `<h4 style="margin:10px 0 4px">${E(r.n)}</h4><p style="margin:4px 0">${E(r.sum)}</p>
+ <div class="hm-tier"><b>Operator</b>${hmList(r.op)}</div><div class="hm-tier t2"><b>I&amp;E Technician</b>${hmList(r.te)}</div><div class="hm-tier t3"><b>শুধু OEM / বিশেষজ্ঞ দল</b>${hmList(r.oem,"ul")}</div>
+ <div class="hm-never"><b>⛔ NEVER DO</b>${hmList(r.nv,"ul")}</div><p class="mu"><small>INFORMATION REQUIRED: ${E(r.need)}<br>ভিত্তি: ${E(r.ref)}</small></p>`}
+const HM_DRAFT=`<div class="hm-warn">খসড়া rev 0.2 (২৭-১১-২০২৬)। আন্তর্জাতিক নির্দেশিকা ও সাধারণ practice থেকে — CONFIRM AGAINST OEM MANUAL ও site procedure। অগ্রাধিকার প্রস্তাবিত। Verified by: ______ তারিখ: ______</div>`;
+const hmStnKeys=L=>[...new Set(L.map(x=>x.stn||"Station অজানা"))];
+const hmSel=L=>HM.fs?L.filter(x=>(x.stn||"Station অজানা")===HM.fs):L;
+const hmSorted=L=>L.map((x,i)=>[x,i]).sort((a,b)=>hmPri(a[0].text)-hmPri(b[0].text)||a[1]-b[1]).map(a=>a[0]);
+function hmGroupText(L){
+ return hmStnKeys(L).map(s=>{const I=hmSorted(L.filter(x=>(x.stn||"Station অজানা")===s));let t=`${s} — করণীয় (খসড়া)`,last=0;
+  for(const x of I){const h=hmMatch(x.text),p=hmTop(h);if(p!==last){t+=`\n\n${HM_P[p][0]} ${HM_P[p][1]}`;last=p}
+   t+=`\n\n${x.no}) ${hmShort(x.text,70)}`;
+   if(!h.length)t+=`\n▸ বিস্তারিত ও ছবি দিন`;else h.forEach(r=>{t+=`\n▸ ${r.op[0]}`;if(p<=1)t+=`\n⛔ ${r.nv[0]}`})}
+  return t}).join("\n\n――――――\n\n");
+}
+function hmReport(all){
+ const L=hmSel(all),n=p=>L.filter(x=>hmPri(x.text)===p).length;
+ let h=`<div class="c"><h2>${L.length}টি সমস্যা আলাদা করা হয়েছে</h2><div>${[0,1,2,3,9].filter(n).map(p=>`<span class="hm-chip">${HM_P[p][0]} ${HM_P[p][1]}: ${n(p)}</span>`).join("")}</div>
+ <p class="mu"><small>গুনে দেখুন: আপনার report-এর সব সমস্যা এসেছে কি না।</small></p>
+ <div><button class="hm-chip${HM.fs?"":" on"}" onclick="hmFs('')">সব station</button>${hmStnKeys(all).map(s=>`<button class="hm-chip${HM.fs===s?" on":""}" onclick="hmFs('${E(s)}')">${E(s)}</button>`).join("")}</div>${HM_DRAFT}</div>`;
+ const em=L.filter(x=>hmPri(x.text)===0);if(em.length)h+=`<div class="c hm-it p0"><b>🚨 সবার আগে এটি — এখনই ফোন করুন</b>${em.map(x=>`<p style="margin:6px 0"><b>${E(x.stn||"Station অজানা")}</b> · ${E(x.no)}) ${E(x.text)}</p>`).join("")}</div>`;
+ for(const s of hmStnKeys(L)){h+=`<div class="c"><h3>${E(s)}</h3>`+hmSorted(L.filter(x=>(x.stn||"Station অজানা")===s)).map(x=>{const hit=hmMatch(x.text),p=hmTop(hit);
+   return `<details class="hm-it p${p}"><summary>${HM_P[p][0]} <b>${E(x.no)})</b> ${E(x.text)}${p<=1?`<div class="hm-now">প্রথম কাজ: ${E(hit[0].op[0])}</div>`:""}</summary>${hit.length?hit.map(hmGuide).join(""):`<p>অনুমান করে সমাধান দেওয়া হয়নি। Equipment, কী হচ্ছে, কখন থেকে ও ছবি চেয়ে নিন।</p>`}</details>`}).join("")+`</div>`}
+ if(HM.reply===null)HM.reply=hmGroupText(L);
+ return h+`<div class="c">${hmReplyBox("সব History-তে রাখুন")}</div>`;
+}
+function hmReplyBox(saveLabel){return `<h3>Group-এর উত্তর (দেখে সংশোধন করুন)</h3><textarea id="hm_r" class="hm-ta" style="min-height:230px" aria-label="Group-এর উত্তর" oninput="HM.reply=this.value">${E(HM.reply)}</textarea>
+ <div class="hm-row"><button class="b g hm-main" onclick="hmSend()">OK, Group-এ পাঠান</button><button class="b" onclick="hmCopy(this)">Copy</button>${me&&hmOk(me)?`<button class="b" onclick="hmSave()">${saveLabel}</button>`:""}</div><p class="mu" id="hm_s" role="status">${E(HM.saved||"")}</p>
+ <p class="mu"><small>WhatsApp খুলবে। Group বেছে আপনি Send চাপলে তবেই যাবে। বেশি লম্বা হলে লেখা copy হবে; group-এ Paste করবেন।</small></p>`}
+function hmFs(s){HM.fs=s;HM.reply=null;HM.saved="";hmPaint()}
+const hmHash=s=>{let a=5381,b=52711;for(const c of s){const k=c.codePointAt(0);a=(a*33+k)>>>0;b=(b*31+k)>>>0}return a.toString(36)+b.toString(36)};
+function hmRec(x){
+ const h=hmMatch(x.text),s=x.stn||"Station অজানা";
+ return{id:"imp17-"+hmHash(s+"|"+hmDigits(hmN(x.text)).replace(/\s+/g,"")),d:{date:x.date||iso(),loc:x.stn?hmLoc(x.stn):"",cat:h.length?h[0].cat:"Other",eq:s+" · "+(h.length?h[0].n:"অচেনা সমস্যা"),prob:x.text,cause:"",act:"",prev:"",st:"Open",by:me.name,ph:""}};
+}
+function hmSaveAll(all){
+ const L=hmSel(all);let add=0,old=0;const seen=new Set();
+ for(const x of L){const r=hmRec(x);const prev=S.inc.find(v=>v.id===r.id);if(prev&&prev.st==="Resolved")r.id+="-"+iso();if(seen.has(r.id)||S.inc.some(v=>v.id===r.id)||(S.ch||[]).some(c=>c.st==="Pending"&&c.col==="incidents"&&JSON.stringify(c).includes(r.id))){old++;continue}seen.add(r.id);F.set("incidents",r.id,r.d);add++}
+ HM.saved=(can("apr")?add+"টি খোলা তালিকায় রাখা হয়েছে।":add+"টি অনুমোদনের জন্য পাঠানো হয়েছে।")+(old?" আগে থেকে আছে: "+old+"টি (বদলানো হয়নি)।":"");
+ const el=document.getElementById("hm_s");if(el)el.textContent=HM.saved;
+}
+/* ---------- দ্বিতীয় বোতাম: খোলা সমস্যা ---------- */
+let REG={s:"",open:{}};
+const regStn=x=>{const a=hmStations(x.eq||"");return a[0]||x.loc||"Station অজানা"};
+const regList=()=>S.inc.filter(x=>x.st==="Open").filter(x=>!REG.s||regStn(x)===REG.s);
+function regTg(id,o){REG.open[id]=o}
+function regText(){return hmGroupText(regList().map((x,i)=>({stn:regStn(x),no:String(i+1),text:x.prob||""}))).replace("করণীয় (খসড়া)","করণীয় (খসড়া)")}
+function regShare(){HM.regText=regText();const o=document.getElementById("reg_o");if(o)o.innerHTML=`<textarea id="reg_r" class="hm-ta" style="min-height:220px" aria-label="খোলা তালিকার বার্তা">${E(HM.regText)}</textarea><div class="hm-row"><button class="b g hm-main" onclick="hmOut(document.getElementById('reg_r').value,'reg_s')">OK, Group-এ পাঠান</button></div><p class="mu" id="reg_s" role="status"></p>`}
+function regv(){
+ if(!me||!hmOk(me))return `<div class="c"><h2>খোলা সমস্যা</h2><p>দেখতে অনুমোদিত account-এ Log In করুন।</p>${me?"":`<button class="b p" onclick="login()">Log In</button>`}</div>`;
+ const all=S.inc.filter(x=>x.st==="Open"),L=regList(),stns=[...new Set(all.map(regStn))].sort();
+ const n=p=>L.filter(x=>hmPri(x.prob||"")===p).length;
+ return `<div class="hm"><div class="c"><h2>খোলা সমস্যা (${L.length})</h2><div>${[0,1,2,3,9].filter(n).map(p=>`<span class="hm-chip">${HM_P[p][0]} ${HM_P[p][1]}: ${n(p)}</span>`).join("")}</div>
+ <div><button class="hm-chip${REG.s?"":" on"}" onclick="REG.s='';draw()">সব (${all.length})</button>${stns.map(s=>`<button class="hm-chip${REG.s===s?" on":""}" onclick="REG.s='${E(s)}';draw()">${E(s)} (${all.filter(x=>regStn(x)===s).length})</button>`).join("")}</div>
+ <div class="hm-row"><button class="b p hm-main" onclick="uiGo('home')">＋ Report paste করুন</button>${L.length?`<button class="b" onclick="regShare()">Group-এর বার্তা</button>`:""}<button class="b" onclick="uiGo('inc')">সব record</button></div><div id="reg_o"></div></div>
+ ${L.length?`<div class="c">${HM_DRAFT}${L.map((x,i)=>[x,i,hmPri(x.prob||"")]).sort((a,b)=>a[2]-b[2]||regStn(a[0]).localeCompare(regStn(b[0]))||a[1]-b[1]).map(([x,i,p])=>{const hit=hmMatch(x.prob||"");return `<details class="hm-it p${p}"${REG.open[x.id]?" open":""} ontoggle="regTg('${E(x.id)}',this.open)"><summary>${HM_P[p][0]} <b>${E(regStn(x))}</b> — ${E(x.prob)}<br><small class="mu">${E(x.date)}</small></summary><button class="b" onclick="incd('${E(x.id)}')">Record খুলুন / সমাধান লিখুন</button>${hit.map(hmGuide).join("")}</details>`}).join("")}</div>`:`<div class="c"><p>খোলা কোনো সমস্যা নেই। প্রথম পেজে report paste করে "সব History-তে রাখুন" চাপুন।</p></div>`}</div>`;
+}
+
 const HM_ST=[["RT Parbatipur","rtp"],["RT Saidpur","rts"],["DT Sonapukur","dt"],["SV-1","sv1"],["SV-2","sv5"],["SV-3","sv5"],["SV-4","sv5"],["SV-5","sv5"]];
 let HM={msg:"",reply:null,pick:0,on:false,note:""};
 const hmOk=u=>!!u&&(u.role==="admin"||u.ap===true||u.vf===true);
 const hmList=(a,g="ol")=>`<${g}>${a.map(x=>`<li>${E(x)}</li>`).join("")}</${g}>`;
 function hmResult(){
  const t=HM.msg.trim();if(!HM.on||!t)return"";
+ const items=hmParse(t);if(items.length>1)return hmReport(items);
  const st=hmStations(t),hits=hmMatch(t),r=hits[HM.pick],stn=st.length?st.join(", "):"Station বোঝা যায়নি";
  let h=`<div class="c"><span class="hm-chip">${E(stn)}</span>`,auto;
  if(r){
   if(hits.length>1)h+=`<p class="mu">একাধিক সমস্যা মিলেছে, বেছে নিন:</p>`+hits.map((x,i)=>`<button class="hm-chip${i===HM.pick?" on":""}" onclick="hmPick(${i})">${E(x.n)}</button>`).join("");
-  h+=`<h2>${E(r.n)}</h2><div class="hm-warn">খসড়া rev 0.1 (২৭-১১-২০২৬)। সাধারণ practice থেকে নেওয়া — CONFIRM AGAINST OEM MANUAL। Verified by: ______ তারিখ: ______</div>
-  <div class="hm-warn">তেল leak, ধোঁয়া বা আগুন থাকলে এই তালিকা নয়, আগে site emergency procedure।</div>
-  <div class="hm-tier"><b>Operator</b>${hmList(r.op)}</div><div class="hm-tier t2"><b>I&amp;E Technician</b>${hmList(r.te)}</div><div class="hm-tier t3"><b>শুধু OEM</b>${hmList(r.oem,"ul")}</div>
-  <div class="hm-never"><b>⛔ NEVER DO</b>${hmList(r.nv,"ul")}</div>`;
+  h+=HM_DRAFT+`<div class="hm-warn">তেল leak, ধোঁয়া বা আগুন থাকলে আগে ফোন ও site emergency procedure।</div>`+hmGuide(r);
   const num=a=>a.map((x,i)=>`${i+1}. ${x}`).join("\n");
   auto=`${stn} — ${r.n}\n\nতেল leak, ধোঁয়া বা আগুন থাকলে আগে site emergency procedure।\n\nOperator:\n${num(r.op)}\n\nI&E Technician:\n${num(r.te)}\n\nশুধু OEM:\n${num(r.oem)}\n\n⛔ করবেন না:\n${num(r.nv)}`;
  }else{
@@ -4070,9 +4273,7 @@ function hmResult(){
   auto="সমস্যাটি পরিষ্কারভাবে জানান:\n1. Station-এর নাম\n2. Equipment ও tag number\n3. কী হচ্ছে এবং কখন থেকে\n4. Panel-এর alarm লেখা ও ছবি (শুধু নিরাপদ হলে)";
  }
  if(HM.reply===null)HM.reply=auto;
- return h+`<h3 style="margin-top:12px">Group-এর উত্তর (দেখে সংশোধন করুন)</h3><textarea id="hm_r" class="hm-ta" style="min-height:230px" aria-label="Group-এর উত্তর" oninput="HM.reply=this.value">${E(HM.reply)}</textarea>
- <div class="hm-row"><button class="b g hm-main" onclick="hmSend()">OK, Group-এ পাঠান</button><button class="b" onclick="hmCopy(this)">Copy</button>${me&&hmOk(me)?`<button class="b" onclick="hmSave()">History-তে রাখুন</button>`:""}</div><p class="mu" id="hm_s" role="status">${E(HM.saved||"")}</p>
- <p class="mu"><small>WhatsApp খুলবে। Group বেছে আপনি Send চাপলে তবেই যাবে।</small></p></div>`;
+ return h+hmReplyBox("History-তে রাখুন")+`</div>`;
 }
 const hmKey=()=>me?me.id+(hmOk(me)?":1":":0"):"-";
 function homev(){
@@ -4080,12 +4281,12 @@ function homev(){
  return `<div class="hm" data-k="${E(hmKey())}">${gate}<div class="c"><h2>সমস্যা সমাধান</h2><p class="mu">WhatsApp group থেকে message copy করে এখানে দিন।</p>
  <textarea id="hm_m" class="hm-ta" aria-label="সমস্যার message" placeholder="যেমন: SV-3 DG start হচ্ছে না" oninput="hmType(this.value)">${E(HM.msg)}</textarea>
  <div class="hm-row"><button class="b p hm-main" onclick="hmGo()">Paste ও সমাধান</button><button class="b" onclick="hmClear()">মুছুন</button></div><p class="mu" id="hm_n" role="status">${E(HM.note)}</p></div>
- <div id="hm_o">${hmResult()}</div>
+ ${hmOk(me)?`<div class="c"><h3>AI সমাধান</h3><p class="mu">যেকোনো যন্ত্রের সমস্যা brand ও model-সহ লিখুন। উত্তর খসড়া, যাচাই করে পাঠাবেন।</p><a class="b p hm-main" style="display:block;text-align:center;text-decoration:none" href="./ai.html">AI সমাধান খুলুন</a></div>`:""}<div id="hm_o">${hmResult()}</div>
  <div id="hm_open"></div>
  <div class="c"><h3>Station বাছুন</h3><div class="hm-grid">${HM_ST.map(([n,k])=>`<button class="hm-st" onclick="stnS='${k}';stnC='';stnQ='';uiGo('stn')">${n}</button>`).join("")}</div></div></div>`;
 }
 const hmPaint=()=>{const o=document.getElementById("hm_o");if(o)o.innerHTML=hmResult()};
-function hmType(v){HM.msg=v;HM.saved="";HM.on=false;HM.reply=null;HM.pick=0;hmPaint()}
+function hmType(v){HM.msg=v;HM.fs="";HM.saved="";HM.on=false;HM.reply=null;HM.pick=0;hmPaint()}
 function hmPick(i){HM.pick=i;HM.reply=null;hmPaint()}
 function hmClear(){HM={msg:"",reply:null,pick:0,on:false,note:""};document.getElementById("hm_m").value="";document.getElementById("hm_n").textContent="";hmPaint()}
 async function hmGo(){
@@ -4095,12 +4296,16 @@ async function hmGo(){
  if(!HM.msg.trim())return;
  HM.on=true;HM.pick=0;HM.reply=null;hmPaint();document.getElementById("hm_o").scrollIntoView({behavior:"smooth"});
 }
-function hmSend(){window.open("https://wa.me/?text="+encodeURIComponent(HM.reply||""),"_blank","noopener")}
+async function hmOut(t,sid){const q=encodeURIComponent(t||"");if(q.length<=6000){window.open("https://wa.me/?text="+q,"_blank","noopener");return}
+ const el=document.getElementById(sid);if(navigator.share){try{await navigator.share({text:t});return}catch(e){if(e&&e.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(t);if(el)el.textContent="বার্তা লম্বা, তাই Copy হয়েছে। WhatsApp group খুলে Paste করে Send দিন।"}catch(e){if(el)el.textContent="বার্তা লম্বা। লেখা সব select করে Copy করে group-এ Paste করুন, অথবা station বেছে ছোট করুন।"}}
+function hmSend(){hmOut(HM.reply||"","hm_s")}
 async function hmCopy(b){try{await navigator.clipboard.writeText(HM.reply||"");b.textContent="Copy হয়েছে"}catch(e){document.getElementById("hm_r").select();b.textContent="লেখা ধরে Copy করুন"}}
 const hmLoc=n=>LOC.find(l=>l===n||l.startsWith(n+" ("))||(n==="DT Sonapukur"?"SV-5 (Sonapukur)":"");
 async function hmSave(){
  if(!me||!hmOk(me)||!HM.msg.trim())return;
  if(HM.saved){return}
+ const many=hmParse(HM.msg);if(many.length>1){hmSaveAll(many);return}
  const r=hmMatch(HM.msg)[HM.pick],st=hmStations(HM.msg);
  HM.saved=can("apr")?"History-তে রাখা হয়েছে (Open)।":"অনুমোদনের জন্য পাঠানো হয়েছে।";
  const el=document.getElementById("hm_s");if(el)el.textContent=HM.saved;
@@ -4109,7 +4314,7 @@ async function hmSave(){
 function hmOpen(){
  const o=document.getElementById("hm_open");if(!o)return;
  const L=me&&hmOk(me)?S.inc.filter(x=>x.st==="Open").sort((a,b)=>(b.date||"").localeCompare(a.date||"")):[];
- o.innerHTML=L.length?`<div class="c"><h3>খোলা সমস্যা (${L.length})</h3>${L.slice(0,5).map(x=>`<div class="row" onclick="incd('${E(x.id)}')"><span><b>${E(x.eq)}</b><br><small class="mu">${E(x.date)} · ${E(String(x.prob).slice(0,70))}</small></span></div>`).join("")}<button class="b" onclick="uiGo('inc')">সব দেখুন</button></div>`:"";
+ o.innerHTML=L.length?`<div class="c"><h3>খোলা সমস্যা (${L.length})</h3>${L.slice(0,5).map(x=>`<div class="row" onclick="incd('${E(x.id)}')"><span><b>${E(x.eq)}</b><br><small class="mu">${E(x.date)} · ${E(String(x.prob).slice(0,70))}</small></span></div>`).join("")}<button class="b" onclick="uiGo('reg')">সব দেখুন</button></div>`:"";
 }
 function hmSolve(){uiGo("home");const m=document.getElementById("hm_m");if(m)m.focus()}
 function hmBar(){const b=document.getElementById("hmnav");if(!b)return;[...b.children].forEach(x=>x.classList.toggle("on",x.dataset.t===tab))}

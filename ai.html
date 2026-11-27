@@ -25,7 +25,7 @@ const V="https://www.gstatic.com/firebasejs/13.4.0/firebase-";
 const $=i=>document.getElementById(i), say=t=>{$("msg").hidden=!t;$("msg").textContent=t};
 const MODELS=["gemini-4-hydrogen","gemini-3.8-flash","gemini-3.5-flash-lite"];
 const SYS=`You help an instrumentation and electrical technician at an oil transmission station. Reply in simple Bangla; keep technical terms and error codes in English.
-Rules: Never guess a setting, rating, part number or the meaning of an error code. Error codes differ by brand and model: if brand or model is missing and the meaning depends on it, say so and ask for it before giving a diagnosis. If you are not sure, say "নিশ্চিত নই". Never tell the user to bypass or defeat any protection, interlock, trip, detector or alarm. For oil leak, gas, fire or smoke, say first to follow the site emergency procedure and inform the control room.
+Rules: Never guess a setting, rating, part number or the meaning of an error code. Error codes differ by brand and model: if brand or model is missing and the meaning depends on it, say so and ask for it before giving a diagnosis. If you are not sure, say "নিশ্চিত নই". Never tell the user to bypass or defeat any protection, interlock, trip, detector or alarm. Never mix up isolation and live testing: voltage or current measurement needs the supply on, so it is done before isolation only under a live-test permit by a qualified person, then isolate, LOTO and prove dead before touching anything. Give operators only observe-and-report tasks; isolation and depressurising belong to authorised persons. For oil leak, gas, fire or smoke, say first to follow the site emergency procedure and inform the control room.
 Use exactly these plain text headings, no markdown symbols:
 ১. মানে ও সম্ভাব্য কারণ
 ২. কখনো করবেন না
@@ -41,7 +41,7 @@ const [A,Au,F,I,C]=await Promise.all(["app","auth","firestore","ai","app-check"]
 const app=A.initializeApp({apiKey:"AIzaSyDVBSs6yaizsjV-bA3eizVFw8QEeMcUtnI",authDomain:"ibfpl-hub.firebaseapp.com",projectId:"ibfpl-hub",appId:"1:1962186830:web:25d8113e72779f84524b1f"});
 const auth=Au.getAuth(app), db=F.getFirestore(app);
 let model=null, started=false;
-const get=()=>{try{return localStorage.getItem("ai111key")||""}catch(e){return ""}};
+const get=()=>{try{return localStorage.getItem("ai111key")||"6LerbDUuAAAAAPPEQnQGnD8PxiKwnOmwGNSlRP_O"}catch(e){return "6LerbDUuAAAAAPPEQnQGnD8PxiKwnOmwGNSlRP_O"}};
 function start(){
  const k=get(); if(!k){say("");$("setup").hidden=false;return}
  if(!started){C.initializeAppCheck(app,{provider:new C.ReCaptchaEnterpriseProvider(k),isTokenAutoRefreshEnabled:true});started=true}
