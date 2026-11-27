@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>111 AI সমাধান (পরীক্ষা)</title>
+<style>
+body{margin:0;background:#dfe2e5;color:#1a1f24;font:16px/1.55 system-ui,sans-serif}
+header{background:#1f262e;color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center}header b{font-size:24px}header a{margin-left:auto;color:#fff;padding:10px 0}
+main{max-width:560px;margin:auto;padding:12px;display:grid;gap:12px}.c{background:#fff;border-radius:8px;padding:12px;display:grid;gap:8px;min-width:0}
+label{font-weight:700}input,textarea{box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid #5b6773;border-radius:8px}
+button{min-height:48px;border:0;border-radius:8px;background:#16324f;color:#fff;font:700 16px system-ui;cursor:pointer}button:disabled{opacity:.5}
+#out{white-space:pre-wrap;overflow-wrap:anywhere}.w{border:3px solid #9a6200}[hidden]{display:none!important}small{font-size:14px;color:#3d4650}
+</style></head><body>
+<header><b>111</b><span>AI সমাধান · পরীক্ষা</span><a href="./index.html">মূল site</a></header>
+<main>
+<div class="c" id="msg" role="status">যাচাই হচ্ছে…</div>
+<div class="c" id="setup" hidden><label for="key">একবারের setup: App Check site key</label><input id="key" autocomplete="off" placeholder="reCAPTCHA Enterprise site key"><button id="save">Save</button></div>
+<div id="app" hidden style="display:grid;gap:12px">
+<div class="c w"><b>পাঠাবেন না:</b> station বা company-র নাম, tag, serial, ব্যক্তির নাম, phone, password, IP বা network তথ্য। Free AI-তে পাঠানো লেখা Google ব্যবহার করতে পারে এবং তাদের লোক পড়তে পারে।</div>
+<div class="c"><label for="dev">যন্ত্র, brand ও model</label><input id="dev" placeholder="যেমন: Split AC, Midea, model …">
+<label for="q">কী সমস্যা, display-তে কী দেখাচ্ছে</label><textarea id="q" rows="4" placeholder="যেমন: indoor display-তে E3, fan ঘোরে না"></textarea>
+<button id="go">সমাধান দিন</button></div>
+<div class="c" id="res" hidden><b>AI-এর উত্তর: যাচাই করা নয়</b><div id="out" aria-live="polite"></div><small>CONFIRM AGAINST OEM MANUAL। AI ভুল বলতে পারে। Live কাজের আগে permit, isolation ও দায়িত্বপ্রাপ্ত ব্যক্তির অনুমোদন নিন।</small><button id="copy">Copy (যাচাই করে group-এ দিন)</button></div>
+</div></main>
+<script type="module">
+const V="https://www.gstatic.com/firebasejs/13.4.0/firebase-";
+const $=i=>document.getElementById(i), say=t=>{$("msg").hidden=!t;$("msg").textContent=t};
+const MODELS=["gemini-4-hydrogen","gemini-3.8-flash","gemini-3.5-flash-lite"];
+const SYS=`You help an instrumentation and electrical technician at an oil transmission station. Reply in simple Bangla; keep technical terms and error codes in English.
+Rules: Never guess a setting, rating, part number or the meaning of an error code. Error codes differ by brand and model: if brand or model is missing and the meaning depends on it, say so and ask for it before giving a diagnosis. If you are not sure, say "নিশ্চিত নই". Never tell the user to bypass or defeat any protection, interlock, trip, detector or alarm. For oil leak, gas, fire or smoke, say first to follow the site emergency procedure and inform the control room.
+Use exactly these plain text headings, no markdown symbols:
+১. মানে ও সম্ভাব্য কারণ
+২. কখনো করবেন না
+৩. Operator
+৪. I&E technician (permit, isolation, LOTO and prove dead first)
+৫. OEM / বিশেষজ্ঞ
+৬. আরও যে তথ্য লাগবে
+Keep it short. End with: CONFIRM AGAINST OEM MANUAL`;
+const BLOCK=[/\b\d{1,3}(\.\d{1,3}){3}\b/,/pass\s*word|পাসওয়ার্ড|licen[cs]e key/i,new RegExp("\\b("+atob("UFRD")+"|"+atob("SUJGUEw=")+")\\b","i"),/(\+?88)?01[3-9]\d{8}/,/\b\d{3}-[A-Z]{2,4}-\d{3,4}[A-Z]?\b/i,/[\w.]+@[\w-]+\.\w+/];
+const clean=s=>s.replace(/(?:\bSV|এসভি)\s*[-–]?\s*[0-9০-৯]/gi,"station").replace(/\b(RT|DT)\s+(Parbatipur|Saidpur|Sonapukur)\b|পার্বতীপুর|সৈয়দপুর|সোনাপুকুর|Parbatipur|Saidpur|Sonapukur/gi,"station");
+try{
+const [A,Au,F,I,C]=await Promise.all(["app","auth","firestore","ai","app-check"].map(m=>import(V+m+".js")));
+const app=A.initializeApp({apiKey:"AIzaSyDVBSs6yaizsjV-bA3eizVFw8QEeMcUtnI",authDomain:"ibfpl-hub.firebaseapp.com",projectId:"ibfpl-hub",appId:"1:1962186830:web:25d8113e72779f84524b1f"});
+const auth=Au.getAuth(app), db=F.getFirestore(app);
+let model=null, started=false;
+const get=()=>{try{return localStorage.getItem("ai111key")||""}catch(e){return ""}};
+function start(){
+ const k=get(); if(!k){say("");$("setup").hidden=false;return}
+ if(!started){C.initializeAppCheck(app,{provider:new C.ReCaptchaEnterpriseProvider(k),isTokenAutoRefreshEnabled:true});started=true}
+ say("");$("app").hidden=false;
+}
+$("save").onclick=()=>{const k=$("key").value.trim();if(!k)return;try{localStorage.setItem("ai111key",k)}catch(e){}location.reload()};
+Au.onAuthStateChanged(auth,async u=>{
+ $("app").hidden=$("setup").hidden=true;$("res").hidden=true;
+ if(!u){say("আগে মূল site-এ Log In করুন, তারপর এই পেজে আসুন।");return}
+ try{const s=await F.getDoc(F.doc(db,"users",u.uid)),d=s.exists()?s.data():{};
+  if(!(d.role==="admin"||d.vf===true)){say("আপনার account এখনো অনুমোদিত নয়।");return}}
+ catch(e){say("অনুমোদন যাচাই করা গেল না। Internet ও Log In দেখুন।");return}
+ start();
+});
+$("go").onclick=async()=>{
+ const raw=("যন্ত্র/brand/model: "+($("dev").value.trim()||"জানানো হয়নি")+"\nসমস্যা: "+$("q").value.trim());
+ if(!$("q").value.trim()){$("q").focus();return}
+ if(BLOCK.some(r=>r.test(raw))){say("লেখায় গোপন তথ্য থাকতে পারে (নাম, tag, phone, email, password বা IP)। মুছে আবার দিন। কিছু পাঠানো হয়নি।");return}
+ say("");$("go").disabled=true;$("res").hidden=false;$("out").textContent="উত্তর আসছে…";
+ const ai=I.getAI(app,{backend:new I.GoogleAIBackend()});let last;
+ for(const m of MODELS){
+  try{const r=await I.getGenerativeModel(ai,{model:m,systemInstruction:SYS}).generateContent(clean(raw));
+   const t=r.response.text();if(!t)throw new Error("empty answer");$("out").textContent=t;last=null;break}
+  catch(e){last=e}
+ }
+ if(last){$("res").hidden=true;say("উত্তর পাওয়া যায়নি। Free সীমা শেষ, internet বা setup সমস্যা হতে পারে। বিপদ হলে অপেক্ষা না করে site procedure ধরুন।\n\n"+String(last.message||last).slice(0,300))}
+ $("go").disabled=false;
+};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText("(AI খসড়া, OEM manual-এ যাচাই করুন)\n"+$("out").textContent);say("Copy হয়েছে।")}catch(e){say("Copy হয়নি। লেখা চেপে ধরে copy করুন।")}};
+}catch(e){say("পেজ চালু হয়নি। Internet দেখে আবার খুলুন।")}
+</script></body></html>
