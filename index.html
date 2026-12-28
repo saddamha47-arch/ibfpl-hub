@@ -129,9 +129,10 @@ main{max-width:1040px;width:100%}
 @media(max-width:999px){#hmnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:25;background:#0f2a4a;padding-bottom:env(safe-area-inset-bottom)}
 #hmnav button{background:none;border:0;color:#b8c7dc;font:inherit;font-size:11px;padding:8px 2px;cursor:pointer}#hmnav button i{display:block;font-style:normal;font-size:18px}#hmnav button.on{color:#fff;font-weight:700}
 main{padding-bottom:80px!important}}
+.hm-in{width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;margin:8px 0;border:1px solid #8886;border-radius:10px;background:transparent;color:inherit}
 .hm-it{border:1px solid #8884;border-left:5px solid #94a3b8;border-radius:10px;padding:8px 10px;margin:8px 0}.hm-row .b{align-self:center}.hm-it.p1{border-left-color:#dc2626}.hm-it.p0{border:2px solid #dc2626;border-left-width:8px;background:#dc262618}.hm-it.p2{border-left-color:#ea580c}.hm-it.p3{border-left-color:#16a34a}.hm-it summary{cursor:pointer;line-height:1.6;overflow-wrap:anywhere}.hm-now{margin-top:4px;font-weight:700;color:#dc2626}
 </style></head><body>
-<header><button class="hb mnu" aria-label="Menu" onclick="document.body.classList.toggle('nvo')">☰</button><span class="logo" id="lg" style="background:none;padding:0"><svg viewBox="0 0 100 100" style="height:50px;width:50px;display:block" aria-label="111"><rect width="100" height="100" rx="20" fill="#c8a80c"/><text x="50" y="68" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-weight="900" font-size="52" fill="#06280f">111</text></svg></span><div style="flex:1;min-width:150px;line-height:1.15"><div class="brandt" style="font-size:24px">111</div><small style="opacity:.85;font-size:11px">Engineering Intelligence Platform<br>Smart • Reliable • Integrated · v27.11.27-17</small></div><span><button class="hb" onclick="tab='gs';draw()">🔍</button><button class="hb" id="ib" style="display:none" onclick="inst()">📲</button><button class="hb" onclick="document.body.classList.toggle('dk')">🌓</button><button class="hb" onclick="bn=!bn;draw()">বাং/EN</button></span><span id="hu"></span></header>
+<header><button class="hb mnu" aria-label="Menu" onclick="document.body.classList.toggle('nvo')">☰</button><span class="logo" id="lg" style="background:none;padding:0"><svg viewBox="0 0 100 100" style="height:50px;width:50px;display:block" aria-label="111"><rect width="100" height="100" rx="20" fill="#c8a80c"/><text x="50" y="68" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-weight="900" font-size="52" fill="#06280f">111</text></svg></span><div style="flex:1;min-width:150px;line-height:1.15"><div class="brandt" style="font-size:24px">111</div><small style="opacity:.85;font-size:11px">Engineering Intelligence Platform<br>Smart • Reliable • Integrated · v29.12.26-3</small></div><span><button class="hb" onclick="tab='gs';draw()">🔍</button><button class="hb" id="ib" style="display:none" onclick="inst()">📲</button><button class="hb" onclick="document.body.classList.toggle('dk')">🌓</button><button class="hb" onclick="bn=!bn;draw()">বাং/EN</button></span><span id="hu"></span></header>
 <nav id="nv"></nav><div id="hmnav"><button data-t="home" onclick="uiGo('home')"><i>⌂</i>Home</button><button data-t="reg" onclick="uiGo('reg')"><i>✎</i>খোলা সমস্যা</button><button data-t="stn" onclick="uiGo('stn')"><i>▦</i>Stations</button><button data-t="docs" onclick="uiGo('docs')"><i>▤</i>Documents</button><button onclick="location.href='./ai.html'"><i>✦</i>AI</button><button onclick="event.stopPropagation();document.body.classList.toggle('nvo')"><i>⋯</i>More</button></div><div id="nvb" onclick="document.body.classList.remove('nvo')"></div><main id="mn"></main><div id="md" onclick="if(event.target.id=='md')cl()"><div id="bx"></div></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -165,7 +166,7 @@ const opt=(a,s)=>a.map(x=>{const v=x.id||x,n=x.name||x;return`<option value="${E
 function draw(){draw0();enh()}
 function draw0(){
 $("#hu").innerHTML=me?`<span class="tg ${RC[me.role][0]}">${E(me.name)} · ${RC[me.role][1]}</span><button class="hb" onclick="out()">Logout</button>`:`<button class="hb p" onclick="login()">Log In</button><button class="hb" onclick="reg()">Register</button>`;
-$("#nv").innerHTML=tabOrder().filter(t=>(t[0]!=="us"||can("admin"))&&(t[0]!=="vlt"||can("admin"))&&(!["dcl","ie","sop","pid","emg","kpi","dir","ap","help","notice","forms","inc",...GK,"lv","an","rp"].includes(t[0])||me)).map(t=>`<button class="${t[0]===tab?"on":""}${hd(t[0])?"":" ne"}" onclick="tab='${t[0]}';draw()">${bn&&TB[t[0]]?TB[t[0]]:t[1]}${t[0]==="pm"&&ovd()?" 🔴"+ovd():""}${t[0]==="ap"&&pcn()?" 🔴"+pcn():""}</button>`).join("");
+$("#nv").innerHTML=tabOrder().filter(t=>(t[0]!=="us"||can("admin"))&&t[0]!=="vlt"&&(!["dcl","ie","sop","pid","emg","kpi","dir","ap","help","notice","forms","inc",...GK,"lv","an","rp"].includes(t[0])||me)).map(t=>`<button class="${t[0]===tab?"on":""}${hd(t[0])?"":" ne"}" onclick="tab='${t[0]}';draw()">${bn&&TB[t[0]]?TB[t[0]]:t[1]}${t[0]==="pm"&&ovd()?" 🔴"+ovd():""}${t[0]==="ap"&&pcn()?" 🔴"+pcn():""}</button>`).join("");
 const m=$("#mn");
 if(tab==="home"){const o=m.firstElementChild;if(!o||!o.dataset||o.dataset.k!==hmKey())m.innerHTML=homev();if(me&&hmOk(me))secAuto();hmOpen()}
 if(tab==="reg")m.innerHTML=regv();if(tab==="dash")m.innerHTML=dash();if(tab==="inv")m.innerHTML=inv();if(tab==="eq")m.innerHTML=eqv();if(tab==="inc")m.innerHTML=incv();if(GK.includes(tab))m.innerHTML=gl(tab);if(tab==="an")m.innerHTML=anv();if(tab==="lv")m.innerHTML=lvv();if(tab==="help")m.innerHTML=hlp();if(tab==="notice")m.innerHTML=ntv();if(tab==="forms")m.innerHTML=frv();if(tab==="dir")m.innerHTML=dirv();if(tab==="ap")m.innerHTML=apv();if(tab==="ie")m.innerHTML=iev();if(tab==="lib")m.innerHTML=libv();if(tab==="kpi")m.innerHTML=kpv();if(tab==="pg")m.innerHTML=pgv();if(tab==="calc")m.innerHTML=calcv();if(tab==="ibfpl")m.innerHTML=ibv();if(tab==="acad")m.innerHTML=acv();if(tab==="learn")m.innerHTML=learnv();if(tab==="mst")m.innerHTML=mstv();if(tab==="rp")m.innerHTML=rpv();if(tab==="ast")m.innerHTML=ast();if(tab==="rq")m.innerHTML=rq();if(tab==="hs")m.innerHTML=hs();if(tab==="us")m.innerHTML=us();if(tab==="map")m.innerHTML=SEC_ST==="ok"?mapv():secv();if(tab==="flow")m.innerHTML=flowv();if(tab==="stn"){m.innerHTML=SEC_ST==="ok"?secBar()+stnv():secv();setTimeout(secImgs,0)}if(tab==="conn")m.innerHTML=connv();if(tab==="dgm")m.innerHTML=dgv();if(tab==="exec")m.innerHTML=SEC_ST==="ok"?execv():secv();if(tab==="val")m.innerHTML=valv();if(tab==="dcl")m.innerHTML=dclv();if(tab==="diag")m.innerHTML=diagv();if(tab==="plan")m.innerHTML=planv();if(tab==="case")m.innerHTML=casev();if(tab==="proj")m.innerHTML=projv();if(tab==="bill")m.innerHTML=SEC_ST==="ok"?billv():secv();if(tab==="oil")m.innerHTML=oilv();if(tab==="sop")m.innerHTML=SEC_ST==="ok"?sopv():secv();if(tab==="pid")m.innerHTML=SEC_ST==="ok"?pidv():secv();if(tab==="vlt")m.innerHTML=vltv();if(tab==="emg")m.innerHTML=SEC_ST==="ok"?emgTop()+gl("emg"):secv();
@@ -4104,7 +4105,7 @@ hmR(1,"Electrical","Electric / battery room-এ বৃষ্টির পান�
  ["ছাদ/waterproofing মেরামত: civil দল"],["চালু panel-এর ওপর হাত দিয়ে plastic বা কাপড় বসাবেন না","ভেজা যন্ত্র পরীক্ষা ছাড়া চালু করবেন না"],
  "পানি পড়ার ছবি, নিচের equipment"),
 hmR(2,"Other","AC-র gas (refrigerant) leak",
- "(এসি|\\bac\\b).{0,70}(গ্যাস|সিলিন্ডার).{0,40}(লিক|leak)|(গ্যাস|refrigerant).{0,30}(লিক|leak).{0,40}(এসি|\\bac\\b)",null,"Cooling কমবে; ঘর গরম হলে battery-র আয়ু কমে।",
+ "(এসি|\\bac\\b).{0,70}(গ্যাস|সিলিন্ডার|\\bgas\\b|cylinder).{0,40}(লিক|leak)|(গ্যাস|refrigerant|\\bgas\\b).{0,30}(লিক|leak).{0,40}(এসি|\\bac\\b)",null,"Cooling কমবে; ঘর গরম হলে battery-র আয়ু কমে।",
  ["জানান এটি AC-এর gas নাকি আলাদা কোনো cylinder (to be confirmed); আলাদা cylinder বা তীব্র গন্ধ হলে সরে গিয়ে জরুরি হিসেবে জানান","ঘরের temperature লিখুন ও বায়ু চলাচল রাখুন"],
  ["AC-র isolation দিন; ঘরের অন্য AC যথেষ্ট কি না দেখুন"],["প্রশিক্ষিত HVAC technician: leak খোঁজা, মেরামত, leak test, vacuum ও nameplate অনুযায়ী gas charge"],
  ["Leak ঠিক না করে শুধু gas ভরবেন না","Nameplate-এর বাইরে অন্য gas দেবেন না","Leak-এর কাছে আগুন বা brazing অনুমতি ছাড়া করবেন না"],
@@ -4244,14 +4245,17 @@ const regList=()=>S.inc.filter(x=>x.st==="Open").filter(x=>!REG.s||regStn(x)===R
 function regTg(id,o){REG.open[id]=o}
 function regText(){return hmGroupText(regList().map((x,i)=>({stn:regStn(x),no:String(i+1),text:x.prob||""}))).replace("করণীয় (খসড়া)","করণীয় (খসড়া)")}
 function regShare(){HM.regText=regText();const o=document.getElementById("reg_o");if(o)o.innerHTML=`<textarea id="reg_r" class="hm-ta" style="min-height:220px" aria-label="খোলা তালিকার বার্তা">${E(HM.regText)}</textarea><div class="hm-row"><button class="b g hm-main" onclick="hmOut(document.getElementById('reg_r').value,'reg_s')">OK, Group-এ পাঠান</button></div><p class="mu" id="reg_s" role="status"></p>`}
+function tdOffice(){const o=document.getElementById("reg_o");if(!o)return;const L=regList().sort((a,b)=>regStn(a).localeCompare(regStn(b))),d=iso().split("-").reverse().join("/");
+ const t=`তারিখ: ${d}\nবিষয়: ${REG.s||"বিভিন্ন station"}-এর অমীমাংসিত সমস্যা মেরামতের অনুমোদন প্রসঙ্গে।\n\nমহোদয়,\nনিচের সমস্যাগুলো এখনও সমাধান হয়নি:\n\n`+L.map((x,i)=>`${i+1}। ${regStn(x)}: ${x.prob} (${tdAge(x.date)} দিন)${x.act?" — "+x.act:""}`).join("\n")+"\n\nএমতাবস্থায় প্রয়োজনীয় মেরামত ও মালামাল সরবরাহের বিষয়ে সদয় অনুমোদন প্রার্থনা করছি।";
+ o.innerHTML=`<textarea class="hm-ta" style="min-height:300px" aria-label="Office note">${E(t)}</textarea><p class="mu"><small>চেপে ধরে Select all → Copy করুন।</small></p>`}
 function regv(){
  if(!me||!hmOk(me))return `<div class="c"><h2>খোলা সমস্যা</h2><p>দেখতে অনুমোদিত account-এ Log In করুন।</p>${me?"":`<button class="b p" onclick="login()">Log In</button>`}</div>`;
  const all=S.inc.filter(x=>x.st==="Open"),L=regList(),stns=[...new Set(all.map(regStn))].sort();
  const n=p=>L.filter(x=>hmPri(x.prob||"")===p).length;
  return `<div class="hm"><div class="c"><h2>খোলা সমস্যা (${L.length})</h2><div>${[0,1,2,3,9].filter(n).map(p=>`<span class="hm-chip">${HM_P[p][0]} ${HM_P[p][1]}: ${n(p)}</span>`).join("")}</div>
  <div><button class="hm-chip${REG.s?"":" on"}" onclick="REG.s='';draw()">সব (${all.length})</button>${stns.map(s=>`<button class="hm-chip${REG.s===s?" on":""}" onclick="REG.s='${E(s)}';draw()">${E(s)} (${all.filter(x=>regStn(x)===s).length})</button>`).join("")}</div>
- <div class="hm-row"><button class="b p hm-main" onclick="uiGo('home')">＋ Report paste করুন</button>${L.length?`<button class="b" onclick="regShare()">Group-এর বার্তা</button>`:""}<button class="b" onclick="uiGo('inc')">সব record</button></div><div id="reg_o"></div></div>
- ${L.length?`<div class="c">${HM_DRAFT}${L.map((x,i)=>[x,i,hmPri(x.prob||"")]).sort((a,b)=>a[2]-b[2]||regStn(a[0]).localeCompare(regStn(b[0]))||a[1]-b[1]).map(([x,i,p])=>{const hit=hmMatch(x.prob||"");return `<details class="hm-it p${p}"${REG.open[x.id]?" open":""} ontoggle="regTg('${E(x.id)}',this.open)"><summary>${HM_P[p][0]} <b>${E(regStn(x))}</b> — ${E(x.prob)}<br><small class="mu">${E(x.date)}</small></summary><button class="b" onclick="incd('${E(x.id)}')">Record খুলুন / সমাধান লিখুন</button>${hit.map(hmGuide).join("")}</details>`}).join("")}</div>`:`<div class="c"><p>খোলা কোনো সমস্যা নেই। প্রথম পেজে report paste করে "সব History-তে রাখুন" চাপুন।</p></div>`}</div>`;
+ <div class="hm-row"><button class="b p hm-main" onclick="uiGo('home')">＋ Report paste করুন</button>${L.length?`<button class="b" onclick="regShare()">Group-এর বার্তা</button>`:""}<button class="b" onclick="tdOffice()">Office note খসড়া</button><button class="b" onclick="uiGo('inc')">সব record</button></div><div id="reg_o"></div></div>
+ ${L.length?`<div class="c">${HM_DRAFT}${L.map((x,i)=>[x,i,hmPri(x.prob||"")]).sort((a,b)=>a[2]-b[2]||regStn(a[0]).localeCompare(regStn(b[0]))||a[1]-b[1]).map(([x,i,p])=>{const hit=hmMatch(x.prob||"");return `<details class="hm-it p${p}"${REG.open[x.id]?" open":""} ontoggle="regTg('${E(x.id)}',this.open)"><summary>${HM_P[p][0]} <b>${E(regStn(x))}</b> — ${E(x.prob)}<br><small class="mu">${E(x.date)} · ${tdAge(x.date)} দিন খোলা</small></summary>${tdTools(x)}<button class="b" onclick="incd('${E(x.id)}')">Record খুলুন / সমাধান লিখুন</button>${hit.map(hmGuide).join("")}</details>`}).join("")}</div>`:`<div class="c"><p>খোলা কোনো সমস্যা নেই। প্রথম পেজে report paste করে "সব History-তে রাখুন" চাপুন।</p></div>`}</div>`;
 }
 
 const HM_ST=[["RT Parbatipur","rtp"],["RT Saidpur","rts"],["DT Sonapukur","dt"],["SV-1","sv1"],["SV-2","sv5"],["SV-3","sv5"],["SV-4","sv5"],["SV-5","sv5"]];
@@ -4278,11 +4282,10 @@ function hmResult(){
 const hmKey=()=>me?me.id+(hmOk(me)?":1":":0"):"-";
 function homev(){
  const gate=!me?`<div class="c"><p>সাইটের তথ্য দেখতে একবার Log In করুন।</p><button class="b p" onclick="login()">Log In</button></div>`:!hmOk(me)?`<div class="c"><p>আপনার account Admin-এর অনুমোদনের (Verify) অপেক্ষায় আছে।</p></div>`:"";
- return `<div class="hm" data-k="${E(hmKey())}">${gate}<div class="c"><h2>সমস্যা সমাধান</h2><p class="mu">WhatsApp group থেকে message copy করে এখানে দিন।</p>
+ return `<div class="hm" data-k="${E(hmKey())}">${gate}<div id="hm_open"></div><div class="c"><h2>সমস্যা সমাধান</h2><p class="mu">WhatsApp group থেকে message copy করে এখানে দিন।</p>
  <textarea id="hm_m" class="hm-ta" aria-label="সমস্যার message" placeholder="যেমন: SV-3 DG start হচ্ছে না" oninput="hmType(this.value)">${E(HM.msg)}</textarea>
  <div class="hm-row"><button class="b p hm-main" onclick="hmGo()">Paste ও সমাধান</button><button class="b" onclick="hmClear()">মুছুন</button></div><p class="mu" id="hm_n" role="status">${E(HM.note)}</p></div>
  ${hmOk(me)?`<div class="c"><h3>AI সমাধান</h3><p class="mu">যেকোনো যন্ত্রের সমস্যা brand ও model-সহ লিখুন। উত্তর খসড়া, যাচাই করে পাঠাবেন।</p><a class="b p hm-main" style="display:block;text-align:center;text-decoration:none" href="./ai.html">AI সমাধান খুলুন</a></div>`:""}<div id="hm_o">${hmResult()}</div>
- <div id="hm_open"></div>
  <div class="c"><h3>Station বাছুন</h3><div class="hm-grid">${HM_ST.map(([n,k])=>`<button class="hm-st" onclick="stnS='${k}';stnC='';stnQ='';uiGo('stn')">${n}</button>`).join("")}</div></div></div>`;
 }
 const hmPaint=()=>{const o=document.getElementById("hm_o");if(o)o.innerHTML=hmResult()};
@@ -4311,10 +4314,27 @@ async function hmSave(){
  const el=document.getElementById("hm_s");if(el)el.textContent=HM.saved;
  F.set("incidents",uid(),{date:iso(),loc:st.length===1?hmLoc(st[0]):"",cat:r?r.cat:"Other",eq:(st.join(", ")||"Station অজানা")+" · "+(r?r.n:"অচেনা সমস্যা"),prob:HM.msg.trim(),cause:"",act:"",prev:"",st:"Open",by:me.name,ph:""});
 }
+const tdAge=d=>{const n=Math.round((Date.parse(iso())-Date.parse(d))/864e5);return n>0?n:0};
+const tdSorted=()=>S.inc.filter(x=>x.st==="Open").sort((a,b)=>hmPri(a.prob||"")-hmPri(b.prob||"")||(a.date||"9").localeCompare(b.date||"9"));
+function tdDays(){try{return JSON.parse(localStorage.getItem("111_seen")||"[]")}catch(e){return []}}
+function tdSeen(){const d=tdDays();if(!d.includes(iso())){try{localStorage.setItem("111_seen",JSON.stringify([...d,iso()].slice(-120)))}catch(e){}}hmOpen()}
+function tdStreak(){const d=tdDays();let n=0,k=d.includes(iso())?0:-1;while(d.includes(iso(k))){n++;k--}return n}
+function tdDone(id){if(!can("mgr"))return;const x=S.inc.find(v=>v.id===id);if(!x||!confirm("কাজ শেষ হয়েছে?\n"+hmShort(x.prob||"",80)))return;F.upd("incidents",id,{st:"Resolved"})}
+function tdNote(id,v){if(can("mgr"))F.upd("incidents",id,{act:v})}
+const tdTools=x=>can("mgr")?`<input class="hm-in" aria-label="কোথায় আটকে" placeholder="কী করা হয়েছে / কোথায় আটকে / কী মাল লাগবে" value="${E(x.act||"")}" onchange="tdNote('${E(x.id)}',this.value)"><div class="hm-row"><button class="b g" onclick="tdDone('${E(x.id)}')">✓ কাজ হয়েছে</button></div>`:"";
+function tdTag(v){const o=document.getElementById("td_res");if(!o)return;const k=v.trim().toLowerCase();
+ o.innerHTML=k.length<3?"":(S.g.idx.filter(r=>`${r.eq} ${r.svc}`.toLowerCase().includes(k)).slice(0,8).map(r=>`<div class="hm-it"><b>${E(r.eq)}</b> — ${E(r.svc)}<br><small>${E(r.note||"")}</small></div>`).join("")||'<p class="mu">Instrument list-এ পাওয়া যায়নি।</p>')}
 function hmOpen(){
  const o=document.getElementById("hm_open");if(!o)return;
- const L=me&&hmOk(me)?S.inc.filter(x=>x.st==="Open").sort((a,b)=>(b.date||"").localeCompare(a.date||"")):[];
- o.innerHTML=L.length?`<div class="c"><h3>খোলা সমস্যা (${L.length})</h3>${L.slice(0,5).map(x=>`<div class="row" onclick="incd('${E(x.id)}')"><span><b>${E(x.eq)}</b><br><small class="mu">${E(x.date)} · ${E(String(x.prob).slice(0,70))}</small></span></div>`).join("")}<button class="b" onclick="uiGo('reg')">সব দেখুন</button></div>`:"";
+ if(o.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;
+ if(!me||!hmOk(me)){o.innerHTML="";return}
+ const L=tdSorted(),stns=[...new Set(L.map(regStn))].sort(),seen=tdDays().includes(iso());
+ o.innerHTML=`<div class="c"><h3>আজ · খোলা সমস্যা ${L.length}টি</h3>
+ <input class="hm-in" type="search" aria-label="Tag খুঁজুন" placeholder="🔍 Tag লিখুন, যেমন PT-1805" oninput="tdTag(this.value)"><div id="td_res"></div>
+ <div>${stns.map(s=>`<button class="hm-chip" onclick="REG.s='${E(s)}';uiGo('reg')">${E(s)}: ${L.filter(x=>regStn(x)===s).length}</button>`).join("")}</div>
+ ${L.slice(0,3).map(x=>{const p=hmPri(x.prob||"");return `<div class="hm-it p${p}">${HM_P[p][0]} <b>${E(regStn(x))}</b> — ${E(x.prob)}<br><small class="mu">${tdAge(x.date)} দিন খোলা</small>${tdTools(x)}</div>`}).join("")||"<p>কোনো খোলা সমস্যা নেই। নিচে report paste করে History-তে রাখুন।</p>"}
+ <div class="hm-row"><button class="b p" onclick="tdSeen()">${seen?"✓ আজ দেখা হয়েছে":"আজ দেখা শেষ"}</button><span class="mu">টানা ${tdStreak()} দিন</span></div>
+ <div class="hm-row"><button class="b" onclick="uiGo('reg')">সব সমস্যা</button><button class="b" onclick="uiGo('dcl')">Daily Check</button></div></div>`;
 }
 function hmSolve(){uiGo("home");const m=document.getElementById("hm_m");if(m)m.focus()}
 function hmBar(){const b=document.getElementById("hmnav");if(!b)return;[...b.children].forEach(x=>x.classList.toggle("on",x.dataset.t===tab))}
@@ -4325,16 +4345,16 @@ const sb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),sb64e=u=>btoa(String.f
 async function secDec(u){return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(0,12)},SEC_K,u.slice(12)))}
 async function secImport(raw){SEC_K=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);const b=new Uint8Array(await (await fetch("sec/data.bin?v=mwos2jaj")).arrayBuffer());const D=JSON.parse(new TextDecoder().decode(await secDec(b)));PD=D.PD;PD2=D.PD2;MAPN0=D.MAPN0;EMG0=D.EMG0;SOPD=D.SOPD;DOCD=D.DOCD;PIDF=D.PIDF;PIDE=D.PIDE;CEM=D.CEM;PMSD=D.PMSD;PIDL=D.PIDL;STN=D.STN;KROUTE=D.KROUTE;BILL0=D.BILL0;PIMP=D.PIMP;SEC_IDX=D.SECIDX||{};SEC_RAW=raw;SEC_ST="ok";SEC_MSG="";draw()}
 async function secPw(p){const raw0=String(p||"");p=raw0.normalize("NFKC").toLowerCase().replace(/[\u2010-\u2015\u2212\uFF0D]/g,"-").replace(/[^a-z0-9-]/g,"");SEC_MSG="যাচাই হচ্ছে…";let raw;try{const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]),wk=await crypto.subtle.deriveKey({name:"PBKDF2",salt:sb64(SEC_W.s),iterations:250000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);raw=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:sb64(SEC_W.i)},wk,sb64(SEC_W.c)))}catch(e){SEC_MSG=(window.isSecureContext===false||!crypto.subtle)?"এই ঠিকানায় (https নয়) খোলা যাবে না — সাইটের https ঠিকানা ব্যবহার করুন।":("Passphrase মিলছে না। আপনি লিখেছেন "+p.length+"টি অক্ষর"+(p!==raw0?" (পরিষ্কার করার পর)":"")+" — সঠিকটিতে ৩৩টি অক্ষর থাকার কথা। নিচের 🔧 পরীক্ষা চালিয়ে দেখুন।");draw();return}
-try{await secImport(raw);if(me)await keyPut({u:me.id,k:sb64e(raw)})}catch(e){SEC_MSG="Passphrase ঠিক আছে, কিন্তু sec/data.bin ফাইল পাওয়া যায়নি বা পুরোনো। GitHub-এ নতুন sec ফোল্ডারটি upload করুন।";draw()}}
+try{await secImport(raw);if(me)await keyPut({u:me.id,k:sb64e(raw)});secShare()}catch(e){SEC_MSG="Passphrase ঠিক আছে, কিন্তু sec/data.bin ফাইল পাওয়া যায়নি বা পুরোনো। GitHub-এ নতুন sec ফোল্ডারটি upload করুন।";draw()}}
 /* ===== সুরক্ষিত অংশের চাবি এই ডিভাইসে মনে রাখা (v15) ===== */
 function keyDb(mode,fn){return new Promise((res,rej)=>{const o=indexedDB.open("k111",1);o.onupgradeneeded=()=>o.result.createObjectStore("k");o.onerror=()=>rej(o.error);o.onsuccess=()=>{const db=o.result,tx=db.transaction("k",mode),rq=fn(tx.objectStore("k"));tx.oncomplete=()=>{db.close();res(rq&&rq.result)};tx.onerror=tx.onabort=()=>{db.close();rej(tx.error)}}})}
 const keyGet=()=>keyDb("readonly",s=>s.get("sec")).catch(()=>null),keyPut=v=>keyDb("readwrite",s=>s.put(v,"sec")).catch(()=>{}),keyDel=()=>keyDb("readwrite",s=>s.delete("sec")).catch(()=>{});
 async function keyUse(u){const c=await keyGet();if(!c||c.u!==u||!me||me.id!==u)return false;try{await secImport(sb64(c.k));return true}catch(e){return false}}
 function secAuto(){if(SEC_ST==="ok"||!me||!F||!F.get||SEC_TRY===me.id)return;const u=me.id;SEC_TRY=u;
- F.get("secure","main").then(async d=>{if(d&&d.k){await secImport(sb64(d.k));await keyPut({u,k:d.k});return}if(!await keyUse(u)){SEC_MSG="একবার passphrase দিয়ে খুলুন; এরপর এই ডিভাইস মনে রাখবে।";draw()}})
+ F.get("secure","main").then(async d=>{if(d&&d.k){await secImport(sb64(d.k));await keyPut({u,k:d.k});return}if(await keyUse(u)){secShare();return}SEC_MSG=me.role==="admin"?"শেষবারের মতো একবার খুলুন; এরপর কাউকে passphrase দিতে হবে না।":"Admin চালু করলে এই অংশ নিজে থেকেই খুলবে।";draw()})
  .catch(async e=>{if(e&&e.code==="permission-denied"){await keyDel();SEC_MSG="আপনার account এখনো Admin-এর অনুমোদন (Verify) পায়নি।"}else if(await keyUse(u))return;else SEC_MSG="সুরক্ষিত অংশ খোলা যায়নি। Internet সংযোগ দেখে আবার চেষ্টা করুন।";draw()})}
 function secShare(){if(!SEC_RAW||!me||me.role!=="admin")return;F.set("secure","main",{k:sb64e(SEC_RAW),at:Date.now(),by:me.id});SEC_MSG="Verified user-দের জন্য চালু করা হয়েছে।";draw()}
-function secv(){secAuto();return `<div class="c" style="max-width:520px;margin:20px auto;text-align:center"><div style="font-size:44px">🔒</div><h2>সুরক্ষিত অংশ</h2><p class="mu">এই অংশ শুধু Admin-এর অনুমোদিত (Verified) ব্যবহারকারীরা দেখতে পারেন।</p>${me?`<p>Log in আছে: <b>${E(me.name||me.email||"")}</b></p>`:`<p><b>আগে Log In করুন।</b> নতুন হলে Register করে Admin-এর অনুমোদনের অপেক্ষা করুন।</p>`}${SEC_MSG?`<p style="color:#b02a37">${E(SEC_MSG)}</p>`:""}<details style="margin-top:14px;text-align:left"><summary>Admin passphrase দিয়ে খুলুন</summary><div style="display:flex;gap:6px;margin-top:8px"><input id="sec_pw" type="password" placeholder="Admin passphrase" style="flex:1" onkeydown="if(event.key==='Enter')secPw(this.value)"><button class="b" onclick="const i=document.getElementById('sec_pw');i.type=i.type==='password'?'text':'password'">👁</button><button class="b" onclick="secPw(document.getElementById('sec_pw').value)">খুলুন</button></div><p class="mu"><small>বড়-ছোট হাতের অক্ষর, ফাঁকা জায়গা ও দাঁড়ি নিজে থেকেই ঠিক করে নেওয়া হয়।</small></p><button class="b" onclick="tab='diag';draw()">🔧 পরীক্ষা করুন (Diagnostics)</button></details></div>`}
+function secv(){secAuto();return `<div class="c" style="max-width:520px;margin:20px auto;text-align:center"><div style="font-size:44px">🔒</div><h2>সুরক্ষিত অংশ</h2><p class="mu">এই অংশ শুধু Admin-এর অনুমোদিত (Verified) ব্যবহারকারীরা দেখতে পারেন।</p>${me?`<p>Log in আছে: <b>${E(me.name||me.email||"")}</b></p>`:`<p><b>আগে Log In করুন।</b> নতুন হলে Register করে Admin-এর অনুমোদনের অপেক্ষা করুন।</p>`}${SEC_MSG?`<p style="color:#b02a37">${E(SEC_MSG)}</p>`:""}<details ${me&&me.role==="admin"?"":"hidden"} style="margin-top:14px;text-align:left"><summary>Admin passphrase দিয়ে খুলুন</summary><div style="display:flex;gap:6px;margin-top:8px"><input id="sec_pw" type="password" placeholder="Admin passphrase" style="flex:1" onkeydown="if(event.key==='Enter')secPw(this.value)"><button class="b" onclick="const i=document.getElementById('sec_pw');i.type=i.type==='password'?'text':'password'">👁</button><button class="b" onclick="secPw(document.getElementById('sec_pw').value)">খুলুন</button></div><p class="mu"><small>বড়-ছোট হাতের অক্ষর, ফাঁকা জায়গা ও দাঁড়ি নিজে থেকেই ঠিক করে নেওয়া হয়।</small></p><button class="b" onclick="tab='diag';draw()">🔧 পরীক্ষা করুন (Diagnostics)</button></details></div>`}
 function secBar(){return SEC_ST==="ok"&&me&&me.role==="admin"?`<div class="c" style="background:#eef7f0"><small>🔓 সুরক্ষিত তথ্য খোলা আছে।</small> <button class="b" onclick="secShare()">Verified user-দের জন্য চালু / হালনাগাদ করুন</button> ${SEC_MSG?`<small>${E(SEC_MSG)}</small>`:""}</div>`:""}
 const SEC_PK={};function secPack(n){return SEC_PK[n]||(SEC_PK[n]=fetch("sec/p"+n+".bin?v=mwos2jaj").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(x=>new Uint8Array(x)))}
 function secImgs(){if(!SEC_K)return;document.querySelectorAll("img[data-sec]").forEach(async im=>{const k=im.dataset.sec;if(im.dataset.done)return;im.dataset.done=1;try{if(!SEC_IMG[k]){const ix=SEC_IDX[k];if(!ix)throw 0;const b=await secPack(ix[0]);SEC_IMG[k]=URL.createObjectURL(new Blob([await secDec(b.slice(ix[1],ix[1]+ix[2]))],{type:"image/jpeg"}))}im.src=SEC_IMG[k]}catch(e){im.style.display="none"}})}
@@ -4349,4 +4369,97 @@ un.push(F.watch("users",u.uid,async x=>{if(!x||hmOk(x)===ok0)return;if(ok0)await
 if(!ok0){draw();return}
 un.push(F.listen("settings",a=>{S.set=a;applyBrand()}),F.listen("items",a=>{S.items=a;draw()}),F.listen("tx",a=>{S.tx=a;draw()}),F.listen("equip",a=>{S.eq=a;draw();const h=location.hash;if(h.startsWith("#eq=")&&S.eq.find(x=>x.id===h.slice(4))){const id=h.slice(4);location.hash="";eqd(id)}}));
 un.push(F.listen("users",a=>{S.users=a;const m=a.find(x=>x.id===u.uid);if(m)me={id:u.uid,...m};draw()}),F.listen("reqs",a=>{S.reqs=a;draw()}),F.listen("incidents",a=>{S.inc=a;draw()}),F.listen("leave",a=>{S.lv=a;draw()}),F.listen("emp",a=>{S.emp=a;draw()}),F.listen("changes",a=>{S.ch=a;draw()}),...GK.map(k=>F.listen(k,a=>{S.g[k]=a;draw()})),F.listen("log",a=>{S.log=a.sort((x,y)=>(y.ts||0)-(x.ts||0));draw()}));draw()});draw()});
-</script></body></html>
+</script><style>
+.ls-card{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;border:0;border-radius:16px;padding:14px;margin:0 0 12px;background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#1f1300;cursor:pointer}.ls-card>span:first-child{font-size:30px}
+.ls-o{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:1px solid #8888;border-radius:12px;padding:12px;margin-top:8px;cursor:pointer}.ls-o.y{background:#bbf7d0;color:#052e16;border-color:#16a34a}.ls-o.n{background:#fecaca;color:#450a0a;border-color:#dc2626}
+.ph-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px}
+@media(min-width:700px){.ph-grid{grid-template-columns:repeat(6,1fr)}}
+.ph-app{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;font:inherit;font-size:12px;line-height:1.25;text-align:center;color:inherit;cursor:pointer;text-decoration:none;min-width:0}
+.ph-ic{width:58px;height:58px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:29px;box-shadow:0 3px 9px #0003}
+.ph-app:active .ph-ic{transform:scale(.92)}
+.ph-n{position:absolute;top:-6px;right:calc(50% - 38px);background:#dc2626;color:#fff;border-radius:12px;min-width:22px;padding:1px 6px;font-size:12px;font-weight:700}
+.ph-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px}
+@media(max-width:999px){
+ header .mnu,header small,header>span:not(#hu):not(#lg),#hu .tg,#hu button[onclick="out()"]{display:none!important}
+ header{padding:6px 12px!important}header #lg svg{height:34px!important;width:34px!important}header .brandt{font-size:19px!important}
+ #hmnav{grid-template-columns:repeat(4,1fr)!important}#hmnav button{font-size:12px!important;padding:10px 2px!important}#hmnav button i{font-size:23px!important}
+ #mn{padding-bottom:96px!important}}
+</style>
+<script>
+/* ===== ফোনের মতো সাজানো (v29.12.26-3) ===== */
+TS.push(["lesson","🎯 আজকের পাঠ"],["paste","＋ নতুন report"],["apps","সব app"],["vid","🎬 3D ও ভিডিও"]);
+const PH_C=["#dbeafe","#dcfce7","#fef3c7","#fee2e2","#ede9fe","#cffafe","#ffe4e6","#e2e8f0"];
+const PH_I={home:"🏠",reg:"📌",dash:"📊",invd:"📦",dcl:"✅",parcel:"📮",notice:"📢",ibfpl:"🏭",map:"🗺",flow:"🎬",stn:"🏗",conn:"🔌",dgm:"⛽",bill:"💡",exec:"🎯",val:"💰",oil:"🛢",sop:"📘",pid:"📐",emg:"🚨",calc:"🧮",acad:"🎓",learn:"📝",mst:"🏅",plan:"🗓",case:"🌍",proj:"🛤",lib:"📖",eq:"⚙️",ast:"🗄",ie:"🧰",kpi:"📈",an:"📉",inv:"📦",wo:"🔧",pm:"⏰",rd:"🚶",fs:"🧯",ptw:"🪪",inc:"🗂",help:"🔎",lv:"🌴",dir:"📞",amc:"🤝",trn:"🎫",ho:"🔁",hs:"🕘",docs:"📁",forms:"📄",rp:"🧾",rq:"🛒",ap:"☑️",us:"👤",diag:"🩺"};
+const phTile=(ic,label,fn,i,n)=>`<button class="ph-app" onclick="${fn}"><span class="ph-ic" style="background:${PH_C[i%8]}">${ic}</span>${n?`<span class="ph-n">${n}</span>`:""}<span>${E(label)}</span></button>`;
+function homev(){return `<div class="hm" data-k="${E(hmKey())}"><div id="ph_home"></div><div id="hm_open"></div><div id="ph_more"></div></div>`}
+function phHome(){
+ const o=document.getElementById("ph_home");if(!o)return;
+ const gate=!me?`<div class="c"><p>তথ্য দেখতে একবার Log In করুন। এই ফোন মনে রাখবে।</p><button class="b p hm-main" onclick="login()">Log In</button></div>`:!hmOk(me)?`<div class="c"><p>আপনার account Admin-এর অনুমোদনের অপেক্ষায় আছে।</p></div>`:"";
+ const L=me&&hmOk(me)?S.inc.filter(x=>x.st==="Open"):[],hot=L.filter(x=>hmPri(x.prob||"")<2).length;
+ const A=[["➕","নতুন report","uiGo('paste')"],["📌","খোলা সমস্যা","REG.s='';uiGo('reg')",L.length],["🏗","Station","uiGo('stn')"],["✅","Daily Check","uiGo('dcl')"],
+  ["📁","কাগজপত্র","uiGo('docs')"],["💡","বিদ্যুৎ বিল","uiGo('bill')"],["⛽","DG ও Fuel","uiGo('dgm')"],["📞","ফোন নম্বর","uiGo('dir')"],
+  ["🚨","Emergency","uiGo('emg')"],["📐","P&ID","uiGo('pid')"],["✨","AI সমাধান","location.href='./ai.html'"],["⋯","সব app","uiGo('apps')"]];
+ const first=me&&can("admin")&&!S.inc.length?`<div class="c"><h3>প্রথমবার: data ঢোকান</h3><p class="mu">111_private_data_import.json ফাইলটি বেছে দিন।</p><input type="file" accept=".json,application/json" onchange="impRun(this)"><p class="mu" id="imp_s" role="status"></p></div>`:"";
+ const card=(t,l)=>`<div class="c"><h3 style="margin-bottom:12px">${t}</h3><div class="ph-grid">${l.map((a,i)=>phTile(a[0],a[1],a[2],i+4)).join("")}</div></div>`;
+ const more=card("🎓 শেখা",[["🏅","Mastery Track","uiGo('mst')"],["📝","Pro Course","uiGo('learn')"],["🎓","Academy","uiGo('acad')"],["🗓","6 মাসের plan","uiGo('plan')"],["🌍","Case Study","uiGo('case')"],["📖","Library","uiGo('lib')"],["🏭","Pipeline Guide","uiGo('ibfpl')"],["📘","SOP Guide","uiGo('sop')"]])+
+  card("🎬 3D ও ভিডিও",[["🧊","System 3D","location.href='./sys3d.html'"],["🛢","3D Flow","location.href='./flow3d.html'"],["📚","3D বিস্তারিত","location.href='./flow3d_full.html'"],["▶️","ভিডিও","uiGo('vid')"]]);
+ o.innerHTML=`${lsCard()}${gate}<div class="c"><div class="ph-top"><b>${new Date().toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long"})}</b>${L.length?`<span class="mu">জরুরি ${hot}টি</span>`:""}</div><div class="ph-grid">${A.map((a,i)=>phTile(a[0],a[1],a[2],i,a[3])).join("")}</div></div>${first}`;
+ const x=document.getElementById("ph_more");if(x&&!x.firstElementChild)x.innerHTML=more;
+}
+function phPaste(){return `<div class="hm" data-p="1"><div class="c"><h2>নতুন report</h2><p class="mu">WhatsApp থেকে লেখা copy করে নিচের বোতাম চাপুন।</p>
+ <textarea id="hm_m" class="hm-ta" aria-label="সমস্যার message" placeholder="যেমন: SV-3 DG start হচ্ছে না" oninput="hmType(this.value)">${E(HM.msg)}</textarea>
+ <div class="hm-row"><button class="b p hm-main" onclick="hmGo()">Paste ও সমাধান</button><button class="b" onclick="hmClear()">মুছুন</button></div><p class="mu" id="hm_n" role="status">${E(HM.note)}</p></div><div id="hm_o">${hmResult()}</div></div>`}
+function hmSolve(){uiGo("paste")}
+function phApps(){
+ const have={};document.querySelectorAll("#nv button").forEach(b=>{const m=/uiGo\('([a-z0-9_]+)'\)/.exec(b.getAttribute("onclick")||"");if(m&&!["home","paste","apps","reg"].includes(m[1])&&!have[m[1]])have[m[1]]=b.textContent.replace(/^[^A-Za-z\u0980-\u09FF&0-9]+/,"").trim()});
+ const done=new Set();
+ const G=[["মাঠের কাজ",["dcl","rd","ho","wo","pm","ptw","fs","inc","dgm","parcel","emg","help"]],["যন্ত্র ও Station",["stn","eq","ast","pid","conn","ie","calc","map","flow","proj","ibfpl","sop","case","lib"]],["হিসাব ও কাগজ",["docs","forms","rp","bill","dash","invd","inv","rq","ap","kpi","an","exec","val","amc","oil","hs"]],["শেখা ও অন্যান্য",["mst","acad","learn","plan","trn","lv","dir","notice","us","diag"]]];
+ const rest=Object.keys(have).filter(k=>!G.some(g=>g[1].includes(k)));if(rest.length)G.push(["আরও",rest]);
+ return G.map(([t,l])=>{const g=[t,"",l];const k=g[2].filter(x=>have[x]&&!done.has(x));k.forEach(x=>done.add(x));return k.length?`<div class="c"><h3 style="margin-bottom:12px">${E(g[0])}</h3><div class="ph-grid">${k.map((x,i)=>phTile(PH_I[x]||"▫️",have[x],`uiGo('${x}')`,i)).join("")}</div></div>`:""}).join("")+
+ `<div class="c"><div class="ph-grid">${phTile("🔍","খুঁজুন","uiGo('gs')",0)}${phTile("🌓","রাত/দিন","document.body.classList.toggle('dk')",1)}${phTile("বাং","ভাষা","bn=!bn;draw()",2)}${me?phTile("🚪","Logout","if(confirm('Logout করবেন?'))out()",3):""}</div></div>`;
+}
+const phNav=document.getElementById("hmnav");
+phNav.innerHTML=[["home","⌂","Home"],["reg","📌","সমস্যা"],["paste","➕","Report"],["apps","▦","সব app"]].map(a=>`<button data-t="${a[0]}" onclick="${a[0]==="reg"?"REG.s='';":""}uiGo('${a[0]}')"><i>${a[1]}</i>${a[2]}</button>`).join("");
+/* ===== আজকের পাঠ (সপ্তাহ ১) ===== */
+const LS=[
+{t:"কাজের আগে ৩টি জিনিস",p:["Permit (PTW): কাজের লিখিত অনুমতি, যাতে কেউ না জেনে যন্ত্র চালু না করে।","LOTO: বন্ধ করুন, তালা দিন, tag ঝোলান, test করে দেখুন power নেই।","Zone 0: vapour সবসময় থাকে। Zone 1: স্বাভাবিক কাজে থাকতে পারে। Zone 2: সাধারণত থাকে না।"],s:"আপনার station-এর hazardous area (zone) drawing খুঁজে বের করুন।",
+ q:[["Zone 1-এর transmitter সাধারণ multimeter দিয়ে মাপবেন?",["হ্যাঁ, মাত্র 24 V","না, certified যন্ত্র বা gas test-সহ hot work permit লাগবে","দ্রুত মেপে চলে আসব"],1,"24 V-এও spark হতে পারে, আর vapour জ্বলতে খুব অল্প শক্তি লাগে।"],["MCCB off করার পর কী করবেন?",["সঙ্গে সঙ্গে terminal box খুলব","তালা ও tag দিয়ে, test করে power নেই নিশ্চিত হব","একজনকে বলে রাখব"],1,"মুখের কথা কাউকে on করা থেকে আটকায় না; আর test ছাড়া power নেই ধরা যায় না।"]]},
+{t:"Voltage, Current, Resistance",p:["Voltage হলো চাপ (V), current হলো প্রবাহ (A), resistance হলো বাধা (Ω)।","Ohm's law: V = I × R।","Series-এ সব জায়গায় current সমান। Parallel-এ সব শাখায় voltage সমান।"],s:"অনুমতি নিয়ে একটি spare battery বা SMPS-এর voltage মেপে লিখুন।",
+ q:[["24 V supply-তে 1200 Ω লাগালে current কত?",["2 mA","20 mA","200 mA"],1,"I = V ÷ R = 24 ÷ 1200 = 0.02 A = 20 mA।"]]},
+{t:"Multimeter ব্যবহার",p:["Voltage মাপবেন parallel-এ।","Current মাপবেন series-এ (circuit কেটে মাঝখানে)।","Resistance ও continuity মাপবেন power বন্ধ করে।","মাপার আগে range ও probe কোন ঘরে আছে দেখুন।"],s:"Bench-এ তিন রকম মাপই একবার করে অনুশীলন করুন।",
+ q:[["Probe mA ঘরে রেখে supply-র দুই প্রান্তে ধরলে কী হবে?",["ঠিক voltage দেখাবে","Short circuit হবে, fuse যেতে পারে","কিছুই হবে না"],1,"mA range-এর resistance খুব কম, তাই সরাসরি short হয়।"]]},
+{t:"4-20 mA loop",p:["Transmitter মাপা মান অনুযায়ী current পাঠায়: 0% = 4 mA, 100% = 20 mA।","mA = 4 + 16 × (শতাংশ ÷ 100)।","0 mA মানে তার ছেঁড়া বা power নেই, কারণ স্বাভাবিক শূন্যও 4 mA।"],s:"Spare transmitter থাকলে bench-এ 24 V loop বানিয়ে mA মাপুন।",
+ q:[["25% মানে কত mA?",["5 mA","8 mA","10 mA"],1,"4 + 16 × 0.25 = 8 mA।"],["PLC-তে 0 mA মানে কী?",["Pressure শূন্য","Loop খোলা বা power নেই","Range ভুল"],1,"Pressure শূন্য হলে 4 mA আসত।"]]},
+{t:"Instrument tag পড়া",p:["প্রথম অক্ষর কী মাপে: P pressure, T temperature, F flow, L level।","পরের অক্ষর কী করে: T transmitter, I indicator, C controller, A alarm।","H high, HH high-high, L low, LL low-low।"],s:"Drawing থেকে ৫টি tag বেছে অর্থ লিখুন, তারপর field-এ খুঁজুন।",
+ q:[["PAHH মানে কী?",["Pressure Alarm High High","Pump Auto Hand","Pressure Analyzer"],0,"P = pressure, A = alarm, HH = high-high।"]]},
+{t:"Fault: PLC-তে 0 mA",p:["আগে দেখুন loop-টি trip-এর অংশ কিনা; হলে অনুমোদিত bypass ও permit নিন।","তারপর ধাপে ধাপে: 24 V supply ও fuse → terminal → cable ও JB → transmitter → AI card।","এক ধাপে একটি জিনিস পরীক্ষা করুন, আর লিখে রাখুন।"],s:"একটি loop drawing নিয়ে এই ধাপগুলোর terminal নম্বর লিখুন।",
+ q:[["প্রথমে কোনটি করবেন?",["Transmitter বদলে ফেলব","Trip loop কিনা দেখে permit নিয়ে supply ও fuse দেখব","PLC restart করব"],1,"সহজ ও নিরাপদ জায়গা থেকে শুরু; না মেপে বদলানো বা restart নয়।"]]},
+{t:"সপ্তাহের revision",p:["৬টি পাঠের logbook একবার পড়ুন।","যেটি কাউকে বুঝিয়ে বলতে পারেন না, সেটি আবার পড়ুন।"],s:"একজন সহকর্মীকে 4-20 mA loop বুঝিয়ে বলুন।",
+ q:[["LOTO-র সঠিক ক্রম কোনটি?",["তালা → বন্ধ → test","বন্ধ → তালা ও tag → test","test → বন্ধ → তালা"],1,"আগে বন্ধ, তারপর আটকে রাখা, শেষে প্রমাণ করা।"],["50% মানে কত mA?",["10 mA","12 mA","14 mA"],1,"4 + 16 × 0.5 = 12 mA।"]]}];
+let LSC={i:-1,a:{}};
+function lsDone(){try{return JSON.parse(localStorage.getItem("111_lesson")||"[]")}catch(e){return []}}
+const lsNext=()=>{const d=lsDone(),i=LS.findIndex((x,k)=>!d.includes(k));return i<0?LS.length-1:i};
+function lsOpen(i){LSC={i,a:{}};tab="lesson";draw();window.scrollTo(0,0)}
+function lsAns(q,o){LSC.a[q]=o;const L=LS[LSC.i];if(L.q.every((x,k)=>LSC.a[k]===x[2])){const d=lsDone();if(!d.includes(LSC.i)){d.push(LSC.i);try{localStorage.setItem("111_lesson",JSON.stringify(d))}catch(e){}}}const y=window.scrollY;draw();window.scrollTo(0,y)}
+function lsView(){const i=LSC.i<0?(LSC.i=lsNext()):LSC.i,L=LS[i],d=lsDone(),ok=d.includes(i);
+ return `<div class="c" data-ls="1"><p class="mu">সপ্তাহ ১ · দিন ${i+1}/${LS.length}</p><h2>${E(L.t)}</h2><ul>${L.p.map(x=>`<li style="margin:8px 0">${E(x)}</li>`).join("")}</ul><p><b>Site-এ কাজ:</b> ${E(L.s)}</p></div>
+ ${L.q.map((x,k)=>{const a=LSC.a[k];return `<div class="c"><b>${E(x[0])}</b>${x[1].map((o,n)=>`<button class="ls-o${a===n?(n===x[2]?" y":" n"):""}" onclick="lsAns(${k},${n})">${E(o)}</button>`).join("")}${a===undefined?"":`<p role="status">${a===x[2]?"✅ সঠিক। "+E(x[3]):"❌ আবার ভাবুন।"}</p>`}</div>`}).join("")}
+ <div class="c">${ok?`<p><b>✓ এই পাঠ শেষ।</b></p>`:`<p class="mu">সব প্রশ্নের সঠিক উত্তর দিলে পাঠটি শেষ হবে।</p>`}<div class="hm-grid">${LS.map((x,k)=>`<button class="hm-st" onclick="lsOpen(${k})">${d.includes(k)?"✓ ":""}দিন ${k+1}</button>`).join("")}</div></div>`}
+function lsCard(){const d=lsDone(),i=lsNext();return `<button class="ls-card" onclick="lsOpen(${i})"><span>🎯</span><span><b>আজকের পাঠ: ${E(LS[i].t)}</b><br><small>${d.length}/${LS.length} শেষ</small></span></button>`}
+/* ফোনের Back বোতাম আগের পেজে নেবে */
+let phLast=tab,phBack=false;history.replaceState({t:tab},"");
+addEventListener("popstate",e=>{if(e.state&&e.state.t){phBack=true;tab=e.state.t;cl();draw();window.scrollTo(0,0)}});
+const phDraw=draw;
+draw=function(){phDraw();
+ if(tab!==phLast){if(!phBack)history.pushState({t:tab},"");phLast=tab}phBack=false;
+ const m=document.getElementById("mn");
+ if(tab==="home")phHome();
+ if(tab==="paste"&&!(m.firstElementChild&&m.firstElementChild.dataset.p))m.innerHTML=phPaste();
+ if(tab==="apps")m.innerHTML=phApps();
+ if(tab==="lesson")m.innerHTML=lsView();
+ if(tab==="vid"&&!m.querySelector("video"))m.innerHTML=`<div class="c"><h3>সংক্ষিপ্ত ভিডিও</h3><video controls playsinline preload="metadata" style="width:100%;border-radius:12px" src="ibfpl_3d_summary.mp4"></video></div><div class="c"><h3 style="margin-bottom:12px">3D</h3><div class="ph-grid">${phTile("🧊","System 3D","location.href='./sys3d.html'",0)}${phTile("🛢","3D Flow","location.href='./flow3d.html'",1)}${phTile("📚","3D বিস্তারিত","location.href='./flow3d_full.html'",2)}</div></div>`;
+ hmBar();
+};
+draw();
+</script>
+</body></html>
