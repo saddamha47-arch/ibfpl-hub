@@ -4382,12 +4382,12 @@ un.push(F.listen("users",a=>{S.users=a;const m=a.find(x=>x.id===u.uid);if(m)me={
 @media(max-width:999px){
  header .mnu,header small,header>span:not(#hu):not(#lg),#hu .tg,#hu button[onclick="out()"]{display:none!important}
  header{padding:6px 12px!important}header #lg svg{height:34px!important;width:34px!important}header .brandt{font-size:19px!important}
- #hmnav{grid-template-columns:repeat(4,1fr)!important}#hmnav button{font-size:12px!important;padding:10px 2px!important}#hmnav button i{font-size:23px!important}
+ #hmnav{grid-template-columns:repeat(5,1fr)!important}#hmnav button{font-size:12px!important;padding:10px 2px!important}#hmnav button i{font-size:23px!important}
  #mn{padding-bottom:96px!important}}
 </style>
 <script>
 /* ===== ফোনের মতো সাজানো (v29.12.26-3) ===== */
-TS.push(["lesson","🎯 আজকের পাঠ"],["paste","＋ নতুন report"],["apps","সব app"],["vid","🎬 3D ও ভিডিও"]);
+TS.push(["lesson","🎯 আজকের পাঠ"],["paste","＋ নতুন report"],["apps","সব app"],["vid","🎬 3D ও ভিডিও"],["solar","☀️ Solar"]);
 const PH_C=["#dbeafe","#dcfce7","#fef3c7","#fee2e2","#ede9fe","#cffafe","#ffe4e6","#e2e8f0"];
 const PH_I={home:"🏠",reg:"📌",dash:"📊",invd:"📦",dcl:"✅",parcel:"📮",notice:"📢",ibfpl:"🏭",map:"🗺",flow:"🎬",stn:"🏗",conn:"🔌",dgm:"⛽",bill:"💡",exec:"🎯",val:"💰",oil:"🛢",sop:"📘",pid:"📐",emg:"🚨",calc:"🧮",acad:"🎓",learn:"📝",mst:"🏅",plan:"🗓",case:"🌍",proj:"🛤",lib:"📖",eq:"⚙️",ast:"🗄",ie:"🧰",kpi:"📈",an:"📉",inv:"📦",wo:"🔧",pm:"⏰",rd:"🚶",fs:"🧯",ptw:"🪪",inc:"🗂",help:"🔎",lv:"🌴",dir:"📞",amc:"🤝",trn:"🎫",ho:"🔁",hs:"🕘",docs:"📁",forms:"📄",rp:"🧾",rq:"🛒",ap:"☑️",us:"👤",diag:"🩺"};
 const phTile=(ic,label,fn,i,n)=>`<button class="ph-app" onclick="${fn}"><span class="ph-ic" style="background:${PH_C[i%8]}">${ic}</span>${n?`<span class="ph-n">${n}</span>`:""}<span>${E(label)}</span></button>`;
@@ -4397,7 +4397,7 @@ function phHome(){
  const gate=!me?`<div class="c"><p>তথ্য দেখতে একবার Log In করুন। এই ফোন মনে রাখবে।</p><button class="b p hm-main" onclick="login()">Log In</button></div>`:!hmOk(me)?`<div class="c"><p>আপনার account Admin-এর অনুমোদনের অপেক্ষায় আছে।</p></div>`:"";
  const L=me&&hmOk(me)?S.inc.filter(x=>x.st==="Open"):[],hot=L.filter(x=>hmPri(x.prob||"")<2).length;
  const A=[["➕","নতুন report","uiGo('paste')"],["📌","খোলা সমস্যা","REG.s='';uiGo('reg')",L.length],["🏗","Station","uiGo('stn')"],["✅","Daily Check","uiGo('dcl')"],
-  ["📁","কাগজপত্র","uiGo('docs')"],["💡","বিদ্যুৎ বিল","uiGo('bill')"],["⛽","DG ও Fuel","uiGo('dgm')"],["📞","ফোন নম্বর","uiGo('dir')"],
+  ["📁","কাগজপত্র","uiGo('docs')"],["💡","বিদ্যুৎ বিল","uiGo('bill')"],["⛽","DG ও Fuel","uiGo('dgm')"],["📞","ফোন নম্বর","uiGo('dir')"],["☀️","Solar","uiGo('solar')"],
   ["🚨","Emergency","uiGo('emg')"],["📐","P&ID","uiGo('pid')"],["✨","AI সমাধান","location.href='./ai.html'"],["⋯","সব app","uiGo('apps')"]];
  const first=me&&can("admin")&&!S.inc.length?`<div class="c"><h3>প্রথমবার: data ঢোকান</h3><p class="mu">111_private_data_import.json ফাইলটি বেছে দিন।</p><input type="file" accept=".json,application/json" onchange="impRun(this)"><p class="mu" id="imp_s" role="status"></p></div>`:"";
  const card=(t,l)=>`<div class="c"><h3 style="margin-bottom:12px">${t}</h3><div class="ph-grid">${l.map((a,i)=>phTile(a[0],a[1],a[2],i+4)).join("")}</div></div>`;
@@ -4419,7 +4419,11 @@ function phApps(){
  `<div class="c"><div class="ph-grid">${phTile("🔍","খুঁজুন","uiGo('gs')",0)}${phTile("🌓","রাত/দিন","document.body.classList.toggle('dk')",1)}${phTile("বাং","ভাষা","bn=!bn;draw()",2)}${me?phTile("🚪","Logout","if(confirm('Logout করবেন?'))out()",3):""}</div></div>`;
 }
 const phNav=document.getElementById("hmnav");
-phNav.innerHTML=[["home","⌂","Home"],["reg","📌","সমস্যা"],["paste","➕","Report"],["apps","▦","সব app"]].map(a=>`<button data-t="${a[0]}" onclick="${a[0]==="reg"?"REG.s='';":""}uiGo('${a[0]}')"><i>${a[1]}</i>${a[2]}</button>`).join("");
+phNav.innerHTML=[["home","⌂","Home"],["reg","📌","সমস্যা"],["paste","➕","Report"],["solar","☀️","Solar"],["apps","▦","সব app"]].map(a=>`<button data-t="${a[0]}" onclick="${a[0]==="reg"?"REG.s='';":""}uiGo('${a[0]}')"><i>${a[1]}</i>${a[2]}</button>`).join("");
+/* ===== Solar system ===== */
+const SOLAR=[["Saidpur DT",25],["Saidpur RT",32.5]];
+function solarv(){const t=SOLAR.reduce((a,x)=>a+x[1],0);
+ return `<div class="c" data-s="1"><h2>☀️ Solar System</h2><table style="width:100%"><tr><th style="text-align:left">স্থান</th><th style="text-align:right">Capacity</th></tr>${SOLAR.map(x=>`<tr><td>${E(x[0])}</td><td style="text-align:right">${x[1]} kW</td></tr>`).join("")}<tr><td><b>মোট</b></td><td style="text-align:right"><b>${t} kW</b></td></tr></table><p class="mu">Panel, inverter, battery ও চালুর তারিখ: তথ্য বাকি।</p></div>`}
 /* ===== আজকের পাঠ (সপ্তাহ ১) ===== */
 const LS=[
 {t:"কাজের আগে ৩টি জিনিস",p:["Permit (PTW): কাজের লিখিত অনুমতি, যাতে কেউ না জেনে যন্ত্র চালু না করে।","LOTO: বন্ধ করুন, তালা দিন, tag ঝোলান, test করে দেখুন power নেই।","Zone 0: vapour সবসময় থাকে। Zone 1: স্বাভাবিক কাজে থাকতে পারে। Zone 2: সাধারণত থাকে না।"],s:"আপনার station-এর hazardous area (zone) drawing খুঁজে বের করুন।",
@@ -4457,6 +4461,7 @@ draw=function(){phDraw();
  if(tab==="paste"&&!(m.firstElementChild&&m.firstElementChild.dataset.p))m.innerHTML=phPaste();
  if(tab==="apps")m.innerHTML=phApps();
  if(tab==="lesson")m.innerHTML=lsView();
+ if(tab==="solar")m.innerHTML=solarv();
  if(tab==="vid"&&!m.querySelector("video"))m.innerHTML=`<div class="c"><h3>সংক্ষিপ্ত ভিডিও</h3><video controls playsinline preload="metadata" style="width:100%;border-radius:12px" src="ibfpl_3d_summary.mp4"></video></div><div class="c"><h3 style="margin-bottom:12px">3D</h3><div class="ph-grid">${phTile("🧊","System 3D","location.href='./sys3d.html'",0)}${phTile("🛢","3D Flow","location.href='./flow3d.html'",1)}${phTile("📚","3D বিস্তারিত","location.href='./flow3d_full.html'",2)}</div></div>`;
  hmBar();
 };
